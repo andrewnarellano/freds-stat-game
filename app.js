@@ -1,5 +1,9 @@
 const PLAYERS = ["godwin", "ruse", "reem", "indy"];
 
+function keyToName(key) {
+  return key.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
 // ── Scoring helpers ──────────────────────────────────────────────────────────
 
 function scoreClosestToPin(picks, actual) {
@@ -90,6 +94,8 @@ function scoreDraft(draft, players) {
       }
     });
 
+    const hasData = PLAYERS.some(f => vals[f] !== null);
+
     const sorted = [...PLAYERS].sort((a, b) => {
       const va = vals[a] ?? -Infinity;
       const vb = vals[b] ?? -Infinity;
@@ -97,13 +103,13 @@ function scoreDraft(draft, players) {
     });
 
     sorted.forEach((fred, i) => {
-      const pts = [4, 3, 2, 1][i];
-      totals[fred].total += pts;
+      const pts = hasData ? [4, 3, 2, 1][i] : null;
+      if (pts != null) totals[fred].total += pts;
       totals[fred].breakdown[cat.id] = {
         player: picks[fred],
-        playerName: players[picks[fred]]?.name ?? picks[fred],
+        playerName: players[picks[fred]]?.name ?? keyToName(picks[fred]),
         value: vals[fred],
-        rank: i + 1,
+        rank: hasData ? i + 1 : null,
         points: pts,
       };
     });
@@ -217,7 +223,7 @@ async function init() {
     let topFred = null;
     PLAYERS.forEach(fred => {
       const bd = draftScores[fred].breakdown[cat.id];
-      if (bd && (topVal == null || (bd.value ?? -Infinity) > (topVal ?? -Infinity))) {
+      if (bd && bd.value != null && (topVal == null || bd.value > topVal)) {
         topVal = bd.value;
         topFred = fred;
       }
@@ -233,7 +239,7 @@ async function init() {
         <td class="draft-cell ${isLeader ? "draft-leader" : ""}">
           <span class="draft-player">${bd?.playerName ?? "—"}</span>
           <span class="draft-val">${valDisplay}</span>
-          <span class="draft-pts badge badge-pts">${bd?.points ?? "—"}pt</span>
+          ${bd?.points != null ? `<span class="draft-pts badge badge-pts">${bd.points}pt</span>` : ""}
         </td>`;
     });
 
