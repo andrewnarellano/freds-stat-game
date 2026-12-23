@@ -138,6 +138,43 @@ tr:hover td { background: var(--gray-bg); }
   border-top: 2px solid var(--gray-border);
 }
 
+/* ── Chart ───────────────────────────────────────────────────────────────── */
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 0;
+}
+
+.chart-controls label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.chart-controls select {
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+}
+
+.chart-controls select:focus {
+  border-color: var(--duke-blue);
+}
+
+.chart-wrap {
+  padding: 16px 24px 8px;
+  max-height: 280px;
+}
+
 /* ── Standings ───────────────────────────────────────────────────────────── */
 
 #standings-table {

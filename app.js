@@ -203,6 +203,9 @@ async function init() {
     standingsBody.appendChild(tr);
   });
 
+  // ── Chart ─────────────────────────────────────────────────────────────────
+  buildChart(standingsSorted, names, draftTotals, rfScores);
+
   // ── Draft Section ──────────────────────────────────────────────────────────
 
   const draftHead = document.getElementById("draft-head");
@@ -313,6 +316,69 @@ async function init() {
   rfTotalsHtml += '<td></td>';
   rfTotalsRow.innerHTML = rfTotalsHtml;
   rfBody.appendChild(rfTotalsRow);
+}
+
+// ── Chart ─────────────────────────────────────────────────────────────────
+
+function buildChart(sortedPlayers, names, draftTotals, rfScores) {
+  const labels = sortedPlayers.map(p => names[p]);
+  const draftData = sortedPlayers.map(p => draftTotals[p]);
+  const factsData = sortedPlayers.map(p => rfScores[p]);
+  const combinedData = sortedPlayers.map(p => draftTotals[p] + rfScores[p]);
+
+  const ctx = document.getElementById("standings-chart").getContext("2d");
+
+  const chart = new Chart(ctx, {
+    type: "bar",
+    data: getChartData("combined", labels, draftData, factsData, combinedData),
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { position: "top", labels: { font: { size: 12 }, padding: 16 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw} pts` } },
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 13, weight: "600" } } },
+        y: { stacked: true, beginAtZero: true, ticks: { stepSize: 5 }, grid: { color: "#eef0f7" } },
+      },
+    },
+  });
+
+  document.getElementById("chart-view").addEventListener("change", e => {
+    const view = e.target.value;
+    const stacked = view === "combined";
+    chart.data = getChartData(view, labels, draftData, factsData, combinedData);
+    chart.options.scales.x.stacked = stacked;
+    chart.options.scales.y.stacked = stacked;
+    chart.update();
+  });
+}
+
+function getChartData(view, labels, draftData, factsData, combinedData) {
+  const BLUE   = "#003087";
+  const GOLD   = "#c8a951";
+  const SILVER = "#9e9e9e";
+
+  if (view === "combined") {
+    return {
+      labels,
+      datasets: [
+        { label: "Draft",        data: draftData, backgroundColor: BLUE,   borderRadius: 4, stack: "s" },
+        { label: "Random Facts", data: factsData, backgroundColor: GOLD,   borderRadius: 4, stack: "s" },
+      ],
+    };
+  }
+  if (view === "draft") {
+    return {
+      labels,
+      datasets: [{ label: "Draft Points", data: draftData, backgroundColor: BLUE, borderRadius: 6 }],
+    };
+  }
+  return {
+    labels,
+    datasets: [{ label: "Facts Points", data: factsData, backgroundColor: GOLD, borderRadius: 6 }],
+  };
 }
 
 document.addEventListener("DOMContentLoaded", init);

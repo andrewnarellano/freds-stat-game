@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Freds' Stat Prediction Game — Duke 2026–27</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
@@ -28,6 +29,17 @@
     <div class="card-header">
       <h2>Overall Standings</h2>
       <span class="subtitle">Draft pts + Random Facts pts = Total</span>
+    </div>
+    <div class="chart-controls">
+      <label for="chart-view">View</label>
+      <select id="chart-view">
+        <option value="combined">Combined (stacked)</option>
+        <option value="draft">Draft Points</option>
+        <option value="facts">Facts Points</option>
+      </select>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="standings-chart"></canvas>
     </div>
     <div class="card-body">
       <table id="standings-table">
