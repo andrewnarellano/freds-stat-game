@@ -1,0 +1,176 @@
+{
+  "players": ["godwin", "ruse", "reem", "indy"],
+  "player_display_names": {
+    "godwin": "Godwin",
+    "ruse": "Ruse",
+    "reem": "Reem",
+    "indy": "Indy"
+  },
+  "random_facts": [
+    {
+      "id": "naismith_position",
+      "label": "Johnny B Good",
+      "description": "John Blackwell's finishing position in Naismith NPOTY voting",
+      "scoring": "closest_to_pin",
+      "data_source": "manual",
+      "data_key": "naismith_position",
+      "picks": { "godwin": 30, "ruse": 30, "reem": 30, "indy": 30 }
+    },
+    {
+      "id": "top_freshman",
+      "label": "Fresh Off the Boat",
+      "description": "Freshman with most combined PPG+RPG+APG (Rippey, Meyer, Howard, C. Williams)",
+      "scoring": "multiple_choice",
+      "data_source": "season",
+      "data_key": "special.top_freshman",
+      "picks": {
+        "godwin": "Deron Rippey",
+        "ruse": "Deron Rippey",
+        "reem": "Deron Rippey",
+        "indy": "Deron Rippey"
+      }
+    },
+    {
+      "id": "ngongba_dd",
+      "label": "St. Patrick's Days",
+      "description": "Patrick Ngongba double-double games",
+      "scoring": "closest_to_pin",
+      "data_source": "season",
+      "data_key": "special.ngongba_double_doubles",
+      "picks": { "godwin": 10, "ruse": 7, "reem": 9, "indy": 15 }
+    },
+    {
+      "id": "acc_selections",
+      "label": "ACC Powerhouse",
+      "description": "# of All-ACC selections (1st–3rd teams)",
+      "scoring": "exact",
+      "data_source": "manual",
+      "data_key": "acc_selections",
+      "picks": { "godwin": 3, "ruse": 3, "reem": 3, "indy": 3 }
+    },
+    {
+      "id": "total_wins",
+      "label": "Total Wins",
+      "description": "Regular season wins (32 possible)",
+      "scoring": "exact",
+      "data_source": "season",
+      "data_key": "team.total_wins",
+      "picks": { "godwin": 29, "ruse": 30, "reem": 28, "indy": 29 }
+    },
+    {
+      "id": "road_wins",
+      "label": "True Road Wins",
+      "description": "Away game wins (10 total scheduled)",
+      "scoring": "exact",
+      "data_source": "season",
+      "data_key": "team.road_wins",
+      "picks": { "godwin": 9, "ruse": 9, "reem": 8, "indy": 9 }
+    },
+    {
+      "id": "acc_ncaa_teams",
+      "label": "ACC Teams in NCAA Tournament",
+      "description": "# of ACC teams in NCAA Tournament",
+      "scoring": "exact",
+      "data_source": "manual",
+      "data_key": "acc_ncaa_teams",
+      "picks": { "godwin": 5, "ruse": 8, "reem": 7, "indy": 5 }
+    },
+    {
+      "id": "players_150_min",
+      "label": "Players 150+ Min",
+      "description": "# of players who played at least 150 minutes",
+      "scoring": "exact",
+      "data_source": "season",
+      "data_key": "team.players_150_min",
+      "picks": { "godwin": 10, "ruse": 11, "reem": 10, "indy": 11 }
+    },
+    {
+      "id": "games_100_plus",
+      "label": "100-Point Games",
+      "description": "# of games where Duke scored 100+",
+      "scoring": "exact",
+      "data_source": "season",
+      "data_key": "team.games_100_plus",
+      "picks": { "godwin": 3, "ruse": 4, "reem": 5, "indy": 5 }
+    },
+    {
+      "id": "unc_losses",
+      "label": "GTHc Schadenfreude",
+      "description": "UNC regular season losses (closest without going over)",
+      "scoring": "closest_without_going_over",
+      "data_source": "season",
+      "data_key": "unc.total_losses",
+      "picks": { "godwin": 9, "ruse": 7, "reem": 10, "indy": 9 }
+    },
+    {
+      "id": "unc_aggregate",
+      "label": "Home-Away Aggregate",
+      "description": "Point differential of Duke-UNC games",
+      "scoring": "multiple_choice",
+      "data_source": "season",
+      "data_key": "team.unc_aggregate_category",
+      "picks": {
+        "godwin": "Duke >= 10",
+        "ruse": "Duke >= 10",
+        "reem": "Duke >= 10",
+        "indy": "Duke >= 10"
+      }
+    },
+    {
+      "id": "kenpom_offense",
+      "label": "KenPom Offensive Rank",
+      "description": "Duke's KenPom offensive rank as of Selection Sunday",
+      "scoring": "closest_to_pin",
+      "data_source": "manual",
+      "data_key": "kenpom_offense_rank",
+      "picks": { "godwin": 3, "ruse": 2, "reem": 8, "indy": 4 }
+    },
+    {
+      "id": "kenpom_defense",
+      "label": "KenPom Defensive Rank",
+      "description": "Duke's KenPom defensive rank as of Selection Sunday",
+      "scoring": "closest_to_pin",
+      "data_source": "manual",
+      "data_key": "kenpom_defense_rank",
+      "picks": { "godwin": 7, "ruse": 3, "reem": 4, "indy": 6 }
+    },
+    {
+      "id": "boumtje_20pt",
+      "label": "Here Comes the Boum",
+      "description": "Joaquim Boumtje Boumtje 20-point games (closest without going over)",
+      "scoring": "closest_without_going_over",
+      "data_source": "season",
+      "data_key": "special.boumtje_20pt_games",
+      "picks": { "godwin": 6, "ruse": 11, "reem": 3, "indy": 8 }
+    }
+  ],
+  "draft": {
+    "categories": [
+      { "id": "ppg", "label": "Points PG" },
+      { "id": "rpg", "label": "Rebounds PG" },
+      { "id": "apg", "label": "Assists PG" },
+      { "id": "bpg", "label": "Blocks PG" },
+      { "id": "spg", "label": "Steals PG" },
+      { "id": "fg_pct", "label": "FG % (min 1 att/game)" },
+      { "id": "fg3_pct", "label": "3pt FG %" }
+    ],
+    "picks": {
+      "ppg":    { "reem": "john_blackwell",   "godwin": "dame_sarr",        "ruse": "deron_rippey",   "indy": "joaquim_boumtje" },
+      "rpg":    { "reem": "joaquim_boumtje",  "godwin": "patrick_ngongba",  "ruse": "john_blackwell", "indy": "dame_sarr" },
+      "apg":    { "reem": "caleb_foster",     "godwin": "deron_rippey",     "ruse": "cayden_boozer",  "indy": "patrick_ngongba" },
+      "bpg":    { "reem": "cameron_williams", "godwin": "drew_scharnowski", "ruse": "joaquim_boumtje","indy": "patrick_ngongba" },
+      "spg":    { "reem": "dame_sarr",        "godwin": "cayden_boozer",    "ruse": "john_blackwell", "indy": "deron_rippey" },
+      "fg_pct": { "reem": "cameron_williams", "godwin": "drew_scharnowski", "ruse": "joaquim_boumtje","indy": "john_blackwell" },
+      "fg3_pct":{ "reem": "jacob_theodosiou", "godwin": "john_blackwell",   "ruse": "caleb_foster",   "indy": "sebastian_wilkins" }
+    },
+    "draft_order": {
+      "ppg":    { "reem": 1,  "godwin": 15, "ruse": 27, "indy": 12 },
+      "rpg":    { "reem": 8,  "godwin": 2,  "ruse": 22, "indy": 20 },
+      "apg":    { "reem": 16, "godwin": 18, "ruse": 3,  "indy": 21 },
+      "bpg":    { "reem": 17, "godwin": 26, "ruse": 11, "indy": 4  },
+      "spg":    { "reem": 9,  "godwin": 23, "ruse": 14, "indy": 13 },
+      "fg_pct": { "reem": 24, "godwin": 7,  "ruse": 19, "indy": 5  },
+      "fg3_pct":{ "reem": 25, "godwin": 10, "ruse": 6,  "indy": 28 }
+    }
+  }
+}

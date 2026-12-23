@@ -1,0 +1,38 @@
+name: Update Season Data
+
+on:
+  schedule:
+    - cron: "0 7 * * *"   # 7 AM UTC = ~2 AM ET / midnight PT, after any late games settle
+  workflow_dispatch:        # manual trigger from Actions tab
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run scraper
+        run: python scraper.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/season.json
+          if git diff --cached --quiet; then
+            echo "No changes to season.json"
+          else
+            git commit -m "chore: update season data $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

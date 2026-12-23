@@ -1,0 +1,22 @@
+{
+  "last_updated": null,
+  "team": {
+    "total_wins": null,
+    "road_wins": null,
+    "games_100_plus": null,
+    "players_150_min": null,
+    "unc_aggregate": null,
+    "unc_aggregate_category": null,
+    "unc_games": []
+  },
+  "unc": {
+    "total_losses": null
+  },
+  "players": {},
+  "special": {
+    "ngongba_double_doubles": null,
+    "boumtje_20pt_games": null,
+    "top_freshman": null,
+    "top_freshman_combined": null
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fred's Stat Prediction Game — Duke 2026–27</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span>Fred's</span> Stat Prediction Game</h1>
+    <div style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin-top:4px;">Duke Blue Devils Men's Basketball · 2026–27</div>
+  </div>
+  <div class="header-meta">
+    <div id="last-updated">Loading…</div>
+    <div>Data: <a href="https://www.sports-reference.com/cbb/schools/duke/men/2027.html"
+         target="_blank" rel="noopener"
+         style="color:var(--gold);text-decoration:none;">sports-reference.com</a></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Standings -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Overall Standings</h2>
+      <span class="subtitle">Draft pts + Random Facts pts = Total</span>
+    </div>
+    <div class="card-body">
+      <table id="standings-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Total</th>
+            <th>Draft</th>
+            <th>Facts</th>
+          </tr>
+        </thead>
+        <tbody id="standings-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Draft -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Fantasy Draft — Rotisserie</h2>
+      <span class="subtitle">4 pts · 3 pts · 2 pts · 1 pt per category</span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead id="draft-head"></thead>
+        <tbody id="draft-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Random Facts -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Random Facts Predictions</h2>
+      <span class="subtitle">1 pt per category · see scoring rules</span>
+    </div>
+    <div class="card-body">
+      <table>
+        <thead id="rf-head"></thead>
+        <tbody id="rf-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
