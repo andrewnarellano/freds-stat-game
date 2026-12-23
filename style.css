@@ -208,6 +208,10 @@ tr.leader .rank::before { content: "👑 "; }
 .badge-pending { background: #e9ecf5; color: var(--text-muted); }
 .badge-live    { background: #dcfce7; color: #15803d; }
 .badge-pts     { background: var(--duke-blue); color: var(--white); font-size: 0.7rem; }
+.badge-pts-4   { background: #c8a951; color: #3a2a00; font-size: 0.7rem; }
+.badge-pts-3   { background: #9e9e9e; color: #1a1a1a; font-size: 0.7rem; }
+.badge-pts-2   { background: #a0522d; color: var(--white); font-size: 0.7rem; }
+.badge-pts-1   { background: var(--duke-blue); color: var(--white); font-size: 0.7rem; }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 

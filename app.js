@@ -239,7 +239,7 @@ async function init() {
         <td class="draft-cell ${isLeader ? "draft-leader" : ""}">
           <span class="draft-player">${bd?.playerName ?? "—"}</span>
           <span class="draft-val">${valDisplay}</span>
-          ${bd?.points != null ? `<span class="draft-pts badge badge-pts">${bd.points}pt</span>` : ""}
+          ${bd?.points != null ? `<span class="draft-pts badge badge-pts-${bd.points}">${bd.points}pt</span>` : ""}
         </td>`;
     });
 
