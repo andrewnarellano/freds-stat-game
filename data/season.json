@@ -1,22 +1,192 @@
 {
-  "last_updated": "2026-12-23T17:25:35Z",
+  "last_updated": "2026-12-23T23:11:42Z",
   "team": {
-    "total_wins": null,
-    "road_wins": null,
-    "games_100_plus": null,
-    "players_150_min": 0,
+    "total_wins": 11,
+    "road_wins": 1,
+    "games_100_plus": 1,
+    "players_150_min": 7,
     "unc_aggregate": null,
     "unc_aggregate_category": null,
     "unc_games": []
   },
   "unc": {
-    "total_losses": null
+    "total_losses": 4
   },
-  "players": {},
+  "players": {
+    "patrick_ngongba": {
+      "name": "Patrick Ngongba II",
+      "g": 11,
+      "total_mp": 280,
+      "ppg": 13.7,
+      "rpg": 6.8,
+      "apg": 3.2,
+      "bpg": 1.9,
+      "spg": 0.5,
+      "fg_pct": 0.615,
+      "fg3_pct": 0.25,
+      "fga_pg": 7.1
+    },
+    "john_blackwell": {
+      "name": "John Blackwell",
+      "g": 13,
+      "total_mp": 370,
+      "ppg": 12.6,
+      "rpg": 3.7,
+      "apg": 1.2,
+      "bpg": 0.2,
+      "spg": 0.5,
+      "fg_pct": 0.398,
+      "fg3_pct": 0.358,
+      "fga_pg": 9.5
+    },
+    "joaquim_boumtje": {
+      "name": "Joaquim Boumtje Boumtje",
+      "g": 13,
+      "total_mp": 278,
+      "ppg": 10.5,
+      "rpg": 6.2,
+      "apg": 0.5,
+      "bpg": 1.2,
+      "spg": 0.9,
+      "fg_pct": 0.462,
+      "fg3_pct": 0.325,
+      "fga_pg": 7.0
+    },
+    "cayden_boozer": {
+      "name": "Cayden Boozer",
+      "g": 13,
+      "total_mp": 318,
+      "ppg": 9.8,
+      "rpg": 4.1,
+      "apg": 4.4,
+      "bpg": 0.0,
+      "spg": 1.2,
+      "fg_pct": 0.517,
+      "fg3_pct": 0.368,
+      "fga_pg": 6.8
+    },
+    "dame_sarr": {
+      "name": "Dame Sarr",
+      "g": 13,
+      "total_mp": 339,
+      "ppg": 9.7,
+      "rpg": 3.9,
+      "apg": 1.8,
+      "bpg": 0.6,
+      "spg": 1.3,
+      "fg_pct": 0.458,
+      "fg3_pct": 0.267,
+      "fga_pg": 6.4
+    },
+    "caleb_foster": {
+      "name": "Caleb Foster",
+      "g": 13,
+      "total_mp": 254,
+      "ppg": 7.7,
+      "rpg": 2.8,
+      "apg": 2.1,
+      "bpg": 0.1,
+      "spg": 0.5,
+      "fg_pct": 0.405,
+      "fg3_pct": 0.357,
+      "fga_pg": 6.1
+    },
+    "bryson_howard": {
+      "name": "Bryson Howard",
+      "g": 9,
+      "total_mp": 132,
+      "ppg": 6.4,
+      "rpg": 3.1,
+      "apg": 0.4,
+      "bpg": 0.3,
+      "spg": 0.6,
+      "fg_pct": 0.392,
+      "fg3_pct": 0.265,
+      "fga_pg": 5.7
+    },
+    "sebastian_wilkins": {
+      "name": "Sebastian Wilkins",
+      "g": 13,
+      "total_mp": 218,
+      "ppg": 5.9,
+      "rpg": 3.7,
+      "apg": 0.5,
+      "bpg": 0.4,
+      "spg": 1.0,
+      "fg_pct": 0.426,
+      "fg3_pct": 0.231,
+      "fga_pg": 3.6
+    },
+    "cameron_williams": {
+      "name": "Cameron Williams",
+      "g": 11,
+      "total_mp": 142,
+      "ppg": 4.8,
+      "rpg": 3.7,
+      "apg": 0.5,
+      "bpg": 1.5,
+      "spg": 0.5,
+      "fg_pct": 0.5,
+      "fg3_pct": 0.333,
+      "fga_pg": 4.0
+    },
+    "drew_scharnowski": {
+      "name": "Drew Scharnowski",
+      "g": 11,
+      "total_mp": 98,
+      "ppg": 3.0,
+      "rpg": 2.2,
+      "apg": 0.7,
+      "bpg": 0.2,
+      "spg": 0.8,
+      "fg_pct": 0.684,
+      "fg3_pct": 1.0,
+      "fga_pg": 1.7
+    },
+    "deron_rippey": {
+      "name": "Deron Rippey Jr.",
+      "g": 12,
+      "total_mp": 144,
+      "ppg": 2.7,
+      "rpg": 0.8,
+      "apg": 1.8,
+      "bpg": 0.1,
+      "spg": 0.8,
+      "fg_pct": 0.344,
+      "fg3_pct": 0.294,
+      "fga_pg": 2.7
+    },
+    "maxime_meyer": {
+      "name": "Maxime Meyer",
+      "g": 4,
+      "total_mp": 19,
+      "ppg": 1.5,
+      "rpg": 2.8,
+      "apg": 0.5,
+      "bpg": 0.8,
+      "spg": 0.0,
+      "fg_pct": 0.375,
+      "fg3_pct": 0.0,
+      "fga_pg": 2.0
+    },
+    "jacob_theodosiou": {
+      "name": "Jacob Theodosiou",
+      "g": 4,
+      "total_mp": 7,
+      "ppg": 0.5,
+      "rpg": 0.3,
+      "apg": 0.0,
+      "bpg": 0.0,
+      "spg": 0.0,
+      "fg_pct": 0.5,
+      "fg3_pct": 0.0,
+      "fga_pg": 0.5
+    }
+  },
   "special": {
-    "ngongba_double_doubles": null,
-    "boumtje_20pt_games": null,
-    "top_freshman": null,
-    "top_freshman_combined": null
+    "ngongba_double_doubles": 1,
+    "boumtje_20pt_games": 1,
+    "top_freshman": "Bryson Howard",
+    "top_freshman_combined": 9.9
   }
 }
