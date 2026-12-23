@@ -30,30 +30,34 @@
       <h2>Overall Standings</h2>
       <span class="subtitle">Draft pts + Random Facts pts = Total</span>
     </div>
-    <div class="chart-controls">
-      <label for="chart-view">View</label>
-      <select id="chart-view">
-        <option value="combined">Combined (stacked)</option>
-        <option value="draft">Draft Points</option>
-        <option value="facts">Facts Points</option>
-      </select>
-    </div>
-    <div class="chart-wrap">
-      <canvas id="standings-chart"></canvas>
-    </div>
-    <div class="card-body">
-      <table id="standings-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Player</th>
-            <th>Total</th>
-            <th>Draft</th>
-            <th>Facts</th>
-          </tr>
-        </thead>
-        <tbody id="standings-body"></tbody>
-      </table>
+    <div class="standings-body">
+      <div class="standings-chart-col">
+        <div class="chart-controls">
+          <label for="chart-view">View</label>
+          <select id="chart-view">
+            <option value="combined">Combined (stacked)</option>
+            <option value="draft">Draft Points</option>
+            <option value="facts">Facts Points</option>
+          </select>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="standings-chart"></canvas>
+        </div>
+      </div>
+      <div class="standings-table-col">
+        <table id="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Total</th>
+              <th>Draft</th>
+              <th>Facts</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
