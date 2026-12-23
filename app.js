@@ -204,7 +204,7 @@ async function init() {
   });
 
   // ── Chart ─────────────────────────────────────────────────────────────────
-  buildChart(standingsSorted, names, draftTotals, rfScores);
+  buildChart(standingsSorted, names, draftTotals, rfScores, draftScores, predictions.draft.categories);
 
   // ── Draft Section ──────────────────────────────────────────────────────────
 
@@ -320,64 +320,81 @@ async function init() {
 
 // ── Chart ─────────────────────────────────────────────────────────────────
 
-function buildChart(sortedPlayers, names, draftTotals, rfScores) {
-  const labels = sortedPlayers.map(p => names[p]);
+const CAT_COLORS = [
+  "#003087", // PPG      — Duke blue
+  "#c8a951", // RPG      — gold
+  "#4472ca", // APG      — mid blue
+  "#a0522d", // BPG      — bronze
+  "#2d8a7c", // SPG      — teal
+  "#6a3d9a", // FG%      — purple
+  "#9e9e9e", // 3pt FG%  — silver
+];
+
+function buildChart(sortedPlayers, names, draftTotals, rfScores, draftScores, categories) {
+  const labels    = sortedPlayers.map(p => names[p]);
   const draftData = sortedPlayers.map(p => draftTotals[p]);
   const factsData = sortedPlayers.map(p => rfScores[p]);
-  const combinedData = sortedPlayers.map(p => draftTotals[p] + rfScores[p]);
 
   const ctx = document.getElementById("standings-chart").getContext("2d");
 
   const chart = new Chart(ctx, {
     type: "bar",
-    data: getChartData("combined", labels, draftData, factsData, combinedData),
+    data: getChartData("combined", labels, draftData, factsData, draftScores, categories, sortedPlayers),
     options: {
       responsive: true,
       maintainAspectRatio: true,
       plugins: {
-        legend: { position: "top", labels: { font: { size: 12 }, padding: 16 } },
+        legend: { position: "top", labels: { font: { size: 11 }, padding: 12, boxWidth: 12 } },
         tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw} pts` } },
       },
       scales: {
         x: { stacked: true, grid: { display: false }, ticks: { font: { size: 13, weight: "600" } } },
-        y: { stacked: true, beginAtZero: true, ticks: { stepSize: 5 }, grid: { color: "#eef0f7" } },
+        y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: "#eef0f7" } },
       },
     },
   });
 
   document.getElementById("chart-view").addEventListener("change", e => {
     const view = e.target.value;
-    const stacked = view === "combined";
-    chart.data = getChartData(view, labels, draftData, factsData, combinedData);
-    chart.options.scales.x.stacked = stacked;
-    chart.options.scales.y.stacked = stacked;
+    chart.data = getChartData(view, labels, draftData, factsData, draftScores, categories, sortedPlayers);
+    chart.options.scales.x.stacked = true;
+    chart.options.scales.y.stacked = true;
     chart.update();
   });
 }
 
-function getChartData(view, labels, draftData, factsData, combinedData) {
-  const BLUE   = "#003087";
-  const GOLD   = "#c8a951";
-  const SILVER = "#9e9e9e";
+function getChartData(view, labels, draftData, factsData, draftScores, categories, sortedPlayers) {
+  const BLUE = "#003087";
+  const GOLD = "#c8a951";
 
   if (view === "combined") {
     return {
       labels,
       datasets: [
-        { label: "Draft",        data: draftData, backgroundColor: BLUE,   borderRadius: 4, stack: "s" },
-        { label: "Random Facts", data: factsData, backgroundColor: GOLD,   borderRadius: 4, stack: "s" },
+        { label: "Draft",        data: draftData, backgroundColor: BLUE, borderRadius: 4, stack: "s" },
+        { label: "Random Facts", data: factsData, backgroundColor: GOLD, borderRadius: 4, stack: "s" },
       ],
     };
   }
+
   if (view === "draft") {
+    // One dataset per category, stacked — shows each player's category-by-category breakdown
     return {
       labels,
-      datasets: [{ label: "Draft Points", data: draftData, backgroundColor: BLUE, borderRadius: 6 }],
+      datasets: categories.map((cat, i) => ({
+        label: cat.label,
+        data: sortedPlayers.map(p => draftScores[p]?.breakdown[cat.id]?.points ?? 0),
+        backgroundColor: CAT_COLORS[i] ?? "#888",
+        borderRadius: i === categories.length - 1 ? 4 : 0,
+        stack: "draft",
+      })),
     };
   }
+
+  // Facts view — single gold bar per player
   return {
     labels,
-    datasets: [{ label: "Facts Points", data: factsData, backgroundColor: GOLD, borderRadius: 6 }],
+    datasets: [{ label: "Facts Points", data: factsData, backgroundColor: GOLD, borderRadius: 6, stack: "s" }],
   };
 }
 
