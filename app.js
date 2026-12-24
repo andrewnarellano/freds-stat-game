@@ -214,7 +214,7 @@ async function init() {
   // Header row
   let draftHeaderHtml = '<tr><th>Category</th>';
   PLAYERS.forEach(p => draftHeaderHtml += `<th>${names[p]}</th>`);
-  draftHeaderHtml += '<th>Actual Leader</th></tr>';
+  draftHeaderHtml += '<th>Stat Leader</th></tr>';
   draftHead.innerHTML = draftHeaderHtml;
 
   predictions.draft.categories.forEach(cat => {
@@ -253,6 +253,7 @@ async function init() {
       ? (cat.id === "fg_pct" || cat.id === "fg3_pct" ? fmtPct(topVal) : fmt(topVal))
       : "—";
     html += `<td class="actual-leader">${leaderName}<br><small>${leaderVal}</small></td>`;
+
 
     tr.innerHTML = html;
     draftBody.appendChild(tr);
@@ -316,6 +317,88 @@ async function init() {
   rfTotalsHtml += '<td></td>';
   rfTotalsRow.innerHTML = rfTotalsHtml;
   rfBody.appendChild(rfTotalsRow);
+
+  // ── Mobile layouts ─────────────────────────────────────────────────────────
+  renderDraftMobile(predictions.draft, draftScores, names);
+  renderRFMobile(rfBreakdown, names);
+}
+
+// ── Draft mobile layout ───────────────────────────────────────────────────
+
+function renderDraftMobile(draft, draftScores, names) {
+  const container = document.getElementById("draft-mobile");
+
+  draft.categories.forEach(cat => {
+    const block = document.createElement("div");
+    block.className = "dmc-block";
+
+    const header = document.createElement("div");
+    header.className = "dmc-cat-header";
+    header.textContent = cat.label;
+    block.appendChild(header);
+
+    const isPct = cat.id === "fg_pct" || cat.id === "fg3_pct";
+
+    // Sort by rank (1 = best); if no data yet, preserve PLAYERS order
+    const ranked = [...PLAYERS].sort((a, b) => {
+      const ra = draftScores[a]?.breakdown[cat.id]?.rank ?? 99;
+      const rb = draftScores[b]?.breakdown[cat.id]?.rank ?? 99;
+      return ra - rb;
+    });
+
+    ranked.forEach(fred => {
+      const bd = draftScores[fred]?.breakdown[cat.id];
+      const valDisplay = isPct ? fmtPct(bd?.value) : fmt(bd?.value);
+      const isLeader = bd?.rank === 1 && bd?.value != null;
+
+      const row = document.createElement("div");
+      row.className = `dmc-row${isLeader ? " dmc-leader" : ""}`;
+      row.innerHTML = `
+        <span class="dmc-rank">${bd?.rank != null ? rankOrdinal(bd.rank) : "—"}</span>
+        <span class="dmc-selector">${names[fred]}</span>
+        <span class="dmc-player">${bd?.playerName ?? "—"}</span>
+        <span class="dmc-stat">${valDisplay}</span>
+        ${bd?.points != null ? `<span class="badge badge-pts-${bd.points}">${bd.points}pt</span>` : ""}
+      `;
+      block.appendChild(row);
+    });
+
+    container.appendChild(block);
+  });
+}
+
+// ── RF mobile layout ──────────────────────────────────────────────────────
+
+function renderRFMobile(rfBreakdown, names) {
+  const container = document.getElementById("rf-mobile");
+
+  rfBreakdown.forEach(({ fact, actual, result }) => {
+    const block = document.createElement("div");
+    block.className = "rmc-block";
+
+    const header = document.createElement("div");
+    header.className = "rmc-cat-header";
+    const actualHtml = actual != null
+      ? `<span class="rmc-actual">${actual}</span>`
+      : `<span class="rmc-actual-pending">Pending</span>`;
+    header.innerHTML = `<strong>${fact.label}</strong>${actualHtml}`;
+    block.appendChild(header);
+
+    // Always in fixed selector order
+    PLAYERS.forEach(fred => {
+      const r = result[fred] || { score: 0 };
+      const row = document.createElement("div");
+      row.className = `rmc-row ${scoreClass(r.score)}`;
+      row.innerHTML = `
+        <span class="rmc-selector">${names[fred]}</span>
+        <span class="rmc-pick">${fact.picks[fred] ?? "—"}</span>
+        <span class="rmc-score">${r.score > 0 ? "+" + r.score : ""}</span>
+      `;
+      block.appendChild(row);
+    });
+
+    container.appendChild(block);
+  });
 }
 
 // ── Chart ─────────────────────────────────────────────────────────────────

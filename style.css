@@ -279,6 +279,75 @@ tr.leader .rank::before { content: "👑 "; }
 .badge-pts-2   { background: #a0522d; color: var(--white); font-size: 0.7rem; }
 .badge-pts-1   { background: var(--duke-blue); color: var(--white); font-size: 0.7rem; }
 
+/* ── Mobile card layouts (draft + RF) ───────────────────────────────────── */
+
+/* Desktop/mobile toggle */
+.desktop-only { display: block; }
+.mobile-only  { display: none; }
+
+/* Draft mobile */
+.dmc-block { border-bottom: 1px solid var(--gray-border); }
+.dmc-block:last-child { border-bottom: none; }
+
+.dmc-cat-header {
+  background: #eef1f8;
+  padding: 7px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--duke-blue);
+}
+
+.dmc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--gray-border);
+  font-size: 0.82rem;
+}
+.dmc-block .dmc-row:last-child { border-bottom: none; }
+.dmc-row.dmc-leader { background: var(--green-light); }
+.dmc-row.dmc-leader .dmc-player { color: var(--green); font-weight: 700; }
+
+.dmc-rank     { width: 30px; font-size: 0.7rem; color: var(--text-muted); flex-shrink: 0; }
+.dmc-selector { width: 52px; font-weight: 700; flex-shrink: 0; color: var(--duke-blue); }
+.dmc-player   { flex: 1; font-size: 0.82rem; }
+.dmc-stat     { font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0; margin-right: 4px; }
+
+/* RF mobile */
+.rmc-block { border-bottom: 1px solid var(--gray-border); }
+.rmc-block:last-child { border-bottom: none; }
+
+.rmc-cat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eef1f8;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+.rmc-cat-header strong { color: var(--duke-blue); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
+.rmc-actual { font-size: 0.78rem; font-weight: 700; color: var(--duke-blue); }
+.rmc-actual-pending { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+
+.rmc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--gray-border);
+  font-size: 0.82rem;
+}
+.rmc-block .rmc-row:last-child { border-bottom: none; }
+.rmc-row.score-full { background: var(--green-light) !important; }
+.rmc-row.score-half { background: var(--amber-light) !important; }
+
+.rmc-selector { width: 54px; font-weight: 700; flex-shrink: 0; color: var(--duke-blue); }
+.rmc-pick     { flex: 1; font-size: 0.82rem; }
+.rmc-score    { font-size: 0.75rem; font-weight: 700; color: var(--green); min-width: 28px; text-align: right; }
+
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
 /* Scroll hint: faint right shadow when table overflows */
@@ -309,6 +378,10 @@ tr.leader .rank::before { content: "👑 "; }
 }
 
 @media (max-width: 640px) {
+  /* Show/hide layout toggle */
+  .desktop-only { display: none; }
+  .mobile-only  { display: block; }
+
   /* Header */
   header { flex-direction: column; align-items: flex-start; padding: 14px 16px; gap: 6px; }
   header h1 { font-size: 1.2rem; }
@@ -317,31 +390,20 @@ tr.leader .rank::before { content: "👑 "; }
   /* Layout */
   main { padding: 12px 8px 40px; gap: 16px; }
 
-  /* Card header — hide subtitle to save space */
+  /* Card header */
   .card-header { padding: 10px 14px; }
   .card-header .subtitle { display: none; }
 
-  /* Tables — tighter cells */
-  td, th { padding: 6px 8px; font-size: 0.7rem; }
+  /* Standings table — tighter */
+  td, th { padding: 6px 8px; font-size: 0.75rem; }
+  .player-name { font-size: 0.88rem; }
+  .pts { font-size: 0.95rem; }
+  .pts.sub { font-size: 0.75rem; }
 
-  /* Draft cells — compact stacking */
-  .draft-player { font-size: 0.72rem; }
-  .draft-val    { font-size: 0.65rem; }
-  .draft-pts    { margin-top: 2px; }
-
-  /* Badges */
-  .badge { padding: 1px 5px; font-size: 0.58rem; }
-
-  /* RF picks */
-  .rf-pick  { font-size: 0.72rem; }
-  .rf-score { font-size: 0.65rem; }
+  /* Remove crown emoji on mobile */
+  tr.leader .rank::before { content: ""; }
 
   /* Chart */
   .chart-wrap { min-height: 160px; }
   .standings-chart-col { padding: 10px 12px 12px; }
-
-  /* Standings table */
-  .player-name { font-size: 0.88rem; }
-  .pts { font-size: 0.95rem; }
-  .pts.sub { font-size: 0.75rem; }
 }
