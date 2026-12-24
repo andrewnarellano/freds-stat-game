@@ -136,7 +136,7 @@
     },
     {
       "id": "boumtje_20pt",
-      "label": "Here Comes the Boum",
+      "label": "Tiebreaker: Here Comes the Boum",
       "description": "Joaquim Boumtje Boumtje 20-point games (closest without going over)",
       "scoring": "closest_without_going_over",
       "data_source": "season",
