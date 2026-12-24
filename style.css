@@ -297,6 +297,7 @@ tr.leader .rank::before { content: "👑 "; }
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--duke-blue);
+  border-bottom: 1px solid var(--gray-border);
 }
 
 .dmc-row {
