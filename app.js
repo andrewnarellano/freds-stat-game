@@ -381,7 +381,15 @@ function renderRFMobile(rfBreakdown, names) {
     const actualHtml = actual != null
       ? `<span class="rmc-actual">${actual}</span>`
       : `<span class="rmc-actual-pending">Pending</span>`;
-    header.innerHTML = `<strong>${fact.label}</strong>${actualHtml}`;
+    header.innerHTML = `
+      <details class="rmc-detail">
+        <summary>
+          <span class="rmc-detail-label">${fact.label}</span>
+          <span class="rmc-chevron">▾</span>
+        </summary>
+        <div class="rmc-desc-text">${fact.description}</div>
+      </details>
+      ${actualHtml}`;
     block.appendChild(header);
 
     // Always in fixed selector order

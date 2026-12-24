@@ -324,14 +324,46 @@ tr.leader .rank::before { content: "👑 "; }
 .rmc-cat-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   background: #eef1f8;
   padding: 7px 14px;
   font-size: 0.8rem;
+  border-bottom: 1px solid var(--gray-border);
 }
-.rmc-cat-header strong { color: var(--duke-blue); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
-.rmc-actual { font-size: 0.78rem; font-weight: 700; color: var(--duke-blue); }
-.rmc-actual-pending { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+.rmc-actual { font-size: 0.78rem; font-weight: 700; color: var(--duke-blue); flex-shrink: 0; margin-left: 8px; }
+.rmc-actual-pending { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; flex-shrink: 0; margin-left: 8px; }
+
+/* Expandable description inside RF header */
+.rmc-detail { flex: 1; min-width: 0; }
+.rmc-detail summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  user-select: none;
+}
+.rmc-detail summary::-webkit-details-marker { display: none; }
+.rmc-detail-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--duke-blue);
+}
+.rmc-chevron {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  transition: transform 0.18s;
+  flex-shrink: 0;
+}
+.rmc-detail[open] .rmc-chevron { transform: rotate(180deg); }
+.rmc-desc-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
 
 .rmc-row {
   display: flex;
