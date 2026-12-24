@@ -96,6 +96,7 @@ main {
 
 .card-body {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ── Tables ──────────────────────────────────────────────────────────────── */
@@ -280,15 +281,67 @@ tr.leader .rank::before { content: "👑 "; }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
+/* Scroll hint: faint right shadow when table overflows */
+.card-body {
+  position: relative;
+}
+.card-body::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 24px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.04));
+  pointer-events: none;
+  border-radius: 0 0 10px 0;
+}
+
+/* Draft + RF tables need a floor so they scroll rather than compress */
+.card-body table {
+  min-width: 560px;
+}
+
 @media (max-width: 768px) {
   .standings-body { flex-direction: column; }
   .standings-chart-col { border-right: none; border-bottom: 1px solid var(--gray-border); }
   .standings-table-col { width: 100%; }
+  #standings-table { max-width: 100%; }
+  .chart-wrap { min-height: 180px; }
 }
 
 @media (max-width: 640px) {
-  header { flex-direction: column; align-items: flex-start; padding: 16px; }
-  header h1 { font-size: 1.3rem; }
-  main { padding: 16px 8px 40px; gap: 20px; }
-  td, th { padding: 7px 8px; font-size: 0.75rem; }
+  /* Header */
+  header { flex-direction: column; align-items: flex-start; padding: 14px 16px; gap: 6px; }
+  header h1 { font-size: 1.2rem; }
+  .header-meta { text-align: left; font-size: 0.72rem; }
+
+  /* Layout */
+  main { padding: 12px 8px 40px; gap: 16px; }
+
+  /* Card header — hide subtitle to save space */
+  .card-header { padding: 10px 14px; }
+  .card-header .subtitle { display: none; }
+
+  /* Tables — tighter cells */
+  td, th { padding: 6px 8px; font-size: 0.7rem; }
+
+  /* Draft cells — compact stacking */
+  .draft-player { font-size: 0.72rem; }
+  .draft-val    { font-size: 0.65rem; }
+  .draft-pts    { margin-top: 2px; }
+
+  /* Badges */
+  .badge { padding: 1px 5px; font-size: 0.58rem; }
+
+  /* RF picks */
+  .rf-pick  { font-size: 0.72rem; }
+  .rf-score { font-size: 0.65rem; }
+
+  /* Chart */
+  .chart-wrap { min-height: 160px; }
+  .standings-chart-col { padding: 10px 12px 12px; }
+
+  /* Standings table */
+  .player-name { font-size: 0.88rem; }
+  .pts { font-size: 0.95rem; }
+  .pts.sub { font-size: 0.75rem; }
 }

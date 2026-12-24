@@ -334,6 +334,17 @@ function buildChart(sortedPlayers, names, draftTotals, rfScores, draftScores, ca
   const labels    = sortedPlayers.map(p => names[p]);
   const draftData = sortedPlayers.map(p => draftTotals[p]);
   const factsData = sortedPlayers.map(p => rfScores[p]);
+  const isMobile  = () => window.innerWidth < 640;
+
+  function legendOpts(view) {
+    // On mobile, hide the 7-category draft legend (tooltips handle it)
+    if (isMobile() && view === "draft") return { display: false };
+    return {
+      display: true,
+      position: isMobile() ? "bottom" : "top",
+      labels: { font: { size: isMobile() ? 10 : 11 }, padding: isMobile() ? 8 : 12, boxWidth: 10 },
+    };
+  }
 
   const ctx = document.getElementById("standings-chart").getContext("2d");
 
@@ -342,13 +353,13 @@ function buildChart(sortedPlayers, names, draftTotals, rfScores, draftScores, ca
     data: getChartData("combined", labels, draftData, factsData, draftScores, categories, sortedPlayers),
     options: {
       responsive: true,
-      maintainAspectRatio: true,
+      maintainAspectRatio: false,
       plugins: {
-        legend: { position: "top", labels: { font: { size: 11 }, padding: 12, boxWidth: 12 } },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw} pts` } },
+        legend: legendOpts("combined"),
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw} pts` } },
       },
       scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 13, weight: "600" } } },
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: isMobile() ? 11 : 13, weight: "600" } } },
         y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: "#eef0f7" } },
       },
     },
@@ -357,6 +368,7 @@ function buildChart(sortedPlayers, names, draftTotals, rfScores, draftScores, ca
   document.getElementById("chart-view").addEventListener("change", e => {
     const view = e.target.value;
     chart.data = getChartData(view, labels, draftData, factsData, draftScores, categories, sortedPlayers);
+    chart.options.plugins.legend = legendOpts(view);
     chart.options.scales.x.stacked = true;
     chart.options.scales.y.stacked = true;
     chart.update();
