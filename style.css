@@ -219,7 +219,7 @@ tr:hover td { background: var(--gray-bg); }
 
 tr.leader td { background: #f0f4ff; }
 tr.leader .player-name { color: var(--duke-blue); }
-tr.leader .rank::before { content: "👑 "; }
+tr.leader .rank::before { content: ""; }
 
 /* ── Draft table ─────────────────────────────────────────────────────────── */
 
