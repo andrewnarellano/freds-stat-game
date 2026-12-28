@@ -381,6 +381,181 @@ tr.leader .rank::before { content: ""; }
 .rmc-pick     { flex: 1; font-size: 0.82rem; }
 .rmc-score    { font-size: 0.75rem; font-weight: 700; color: var(--green); min-width: 28px; text-align: right; }
 
+/* ── Page Navigation ─────────────────────────────────────────────────────── */
+
+.page-nav {
+  background: var(--duke-dark);
+  display: flex;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.page-nav a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.page-nav a:hover { color: var(--white); }
+.page-nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── All-Time Grid ───────────────────────────────────────────────────────── */
+
+.alltime-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--gray-border);
+  gap: 1px;
+}
+
+.alltime-card {
+  background: var(--white);
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.alltime-leader { background: #fdf8ed; }
+
+.at-rank {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #d8dde8;
+  margin-bottom: 2px;
+}
+
+.alltime-leader .at-rank { color: var(--gold); }
+
+.at-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.alltime-leader .at-name { color: var(--duke-blue); }
+
+.at-stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.at-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.at-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--duke-blue);
+}
+
+.at-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── History Table ───────────────────────────────────────────────────────── */
+
+.hist-winner {
+  background: #fff9e6 !important;
+  font-weight: 700;
+  color: var(--duke-blue);
+}
+
+.season-link {
+  color: var(--duke-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(0,48,135,0.3);
+}
+
+tr:hover .season-link { text-decoration-color: var(--duke-blue); }
+
+/* ── Explorer ────────────────────────────────────────────────────────────── */
+
+.exp-selector-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.exp-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.exp-select {
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+}
+
+.exp-select:focus { border-color: var(--duke-blue); }
+
+.exp-status {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.exp-tab-header {
+  padding: 0 8px !important;
+  gap: 0 !important;
+}
+
+.exp-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 12px 14px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.exp-tab:hover { color: var(--white); }
+.exp-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.exp-section-header td {
+  background: #eef1f8 !important;
+  color: var(--duke-blue);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.exp-empty {
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
 /* Scroll hint: faint right shadow when table overflows */
@@ -439,4 +614,16 @@ tr.leader .rank::before { content: ""; }
   /* Chart */
   .chart-wrap { min-height: 160px; }
   .standings-chart-col { padding: 10px 12px 12px; }
+
+  /* All-time grid */
+  .alltime-grid { grid-template-columns: repeat(2, 1fr); }
+  .at-stats { gap: 10px; }
+  .at-val { font-size: 0.95rem; }
+
+  /* Explorer selector */
+  .exp-selector-row { flex-wrap: wrap; }
+
+  /* Nav */
+  .page-nav { padding: 0 8px; }
+  .page-nav a { padding: 9px 10px; font-size: 0.72rem; }
 }

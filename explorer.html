@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freds' Stat Prediction Game — Category Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span>Freds'</span> Stat Prediction Game</h1>
+    <div style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin-top:4px;">Duke Blue Devils Men's Basketball · Category Explorer</div>
+  </div>
+</header>
+
+<nav class="page-nav">
+  <a href="index.html">Current Season</a>
+  <a href="history.html">History</a>
+  <a href="explorer.html" class="active">Category Explorer</a>
+</nav>
+
+<main>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Category Explorer</h2>
+      <span class="subtitle">Browse picks and results by season</span>
+    </div>
+    <div class="exp-selector-row">
+      <label for="year-select" class="exp-label">Season</label>
+      <select id="year-select" class="chart-controls select exp-select">
+        <option value="">— Select a season —</option>
+        <option value="2025">2025–26</option>
+        <option value="2024">2024–25</option>
+        <option value="2023">2023–24</option>
+        <option value="2022">2022–23</option>
+        <option value="2021">2021–22</option>
+        <option value="2020">2020–21</option>
+      </select>
+      <span id="explorer-status" class="exp-status"></span>
+    </div>
+  </div>
+
+  <div id="explorer-card" class="card" style="display:none;">
+    <div class="card-header exp-tab-header">
+      <button class="exp-tab active" data-tab="picks">Picks</button>
+      <button class="exp-tab" data-tab="results">Results</button>
+      <span class="subtitle" id="exp-year-label" style="margin-left:auto;"></span>
+    </div>
+    <div class="card-body">
+      <div id="exp-picks"></div>
+      <div id="exp-results" style="display:none;"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="explorer.js"></script>
+</body>
+</html>

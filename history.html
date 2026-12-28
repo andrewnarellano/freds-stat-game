@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freds' Stat Prediction Game — History</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span>Freds'</span> Stat Prediction Game</h1>
+    <div style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin-top:4px;">Duke Blue Devils Men's Basketball · All-Time History</div>
+  </div>
+</header>
+
+<nav class="page-nav">
+  <a href="index.html">Current Season</a>
+  <a href="history.html" class="active">History</a>
+  <a href="explorer.html">Category Explorer</a>
+</nav>
+
+<main>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>All-Time Standings</h2>
+      <span class="subtitle">2020–2025 · 6 seasons</span>
+    </div>
+    <div id="alltime-grid" class="alltime-grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Year-by-Year Results</h2>
+      <span class="subtitle">Points scored each season · click a season to explore picks</span>
+    </div>
+    <div class="card-body">
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>Season</th>
+            <th>Reem</th>
+            <th>Indy</th>
+            <th>Godwin</th>
+            <th>Ruse</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const PLAYERS = ['Reem', 'Indy', 'Godwin', 'Ruse'];
+
+fetch('data/history.json')
+  .then(r => r.json())
+  .then(data => {
+    renderAllTime(data);
+    renderHistory(data);
+  });
+
+function renderAllTime(data) {
+  const stats = {};
+  PLAYERS.forEach(name => { stats[name] = { wins: 0, total: 0 }; });
+
+  data.forEach(season => {
+    const maxPts = Math.max(...season.players.map(p => p.points));
+    season.players.forEach(p => {
+      if (!stats[p.name]) return;
+      stats[p.name].total += p.points;
+      if (p.points === maxPts) stats[p.name].wins++;
+    });
+  });
+
+  const sorted = [...PLAYERS].sort((a, b) => {
+    if (stats[b].wins !== stats[a].wins) return stats[b].wins - stats[a].wins;
+    return stats[b].total - stats[a].total;
+  });
+
+  const grid = document.getElementById('alltime-grid');
+  sorted.forEach((name, i) => {
+    const s = stats[name];
+    const avg = (s.total / data.length).toFixed(1);
+    const div = document.createElement('div');
+    div.className = `alltime-card${i === 0 ? ' alltime-leader' : ''}`;
+    div.innerHTML = `
+      <div class="at-rank">#${i + 1}</div>
+      <div class="at-name">${name}</div>
+      <div class="at-stats">
+        <div class="at-stat"><span class="at-val">${s.wins}</span><span class="at-label">Wins</span></div>
+        <div class="at-stat"><span class="at-val">${s.total}</span><span class="at-label">Total Pts</span></div>
+        <div class="at-stat"><span class="at-val">${avg}</span><span class="at-label">Avg</span></div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function renderHistory(data) {
+  const tbody = document.getElementById('history-body');
+  const sorted = [...data].sort((a, b) => Number(b.year) - Number(a.year));
+
+  sorted.forEach(season => {
+    const maxPts = Math.max(...season.players.map(p => p.points));
+    const byName = {};
+    season.players.forEach(p => { byName[p.name] = p.points; });
+
+    const tr = document.createElement('tr');
+    tr.style.cursor = 'pointer';
+    tr.title = `Explore ${season.season} picks`;
+    tr.addEventListener('click', () => {
+      window.location.href = `explorer.html?year=${season.year}`;
+    });
+
+    const yearTd = document.createElement('td');
+    yearTd.innerHTML = `<span class="season-link">${season.season}</span>`;
+    tr.appendChild(yearTd);
+
+    PLAYERS.forEach(name => {
+      const pts = byName[name] ?? '—';
+      const isWinner = typeof pts === 'number' && pts === maxPts;
+      const td = document.createElement('td');
+      if (isWinner) td.className = 'hist-winner';
+      td.textContent = pts;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+</script>
+
+</body>
+</html>
