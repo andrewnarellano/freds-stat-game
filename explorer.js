@@ -102,7 +102,7 @@ function isSectionLabel(label) {
 }
 
 function formatSectionLabel(label) {
-  if (/PLAYER WITH/i.test(label)) return 'Stat Leaders';
+  if (/PLAYER WITH/i.test(label)) return 'STAT LEADERS';
   return label.replace(/\.+$/, '').trim();
 }
 
@@ -167,7 +167,7 @@ function renderOldTable(rows, resLookup) {
   const firstPicks    = rawHeaders.map(h => h.trim().split(/\s+/).slice(1).join(' '));
 
   const bodyRows = [];
-  bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">Stat Leaders</td></tr>`);
+  bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">STAT LEADERS</td></tr>`);
 
   const firstCells  = firstPicks.map(p => `<td>${p}</td>`).join('');
   const firstActual = getActual(resLookup, firstCatLabel);
