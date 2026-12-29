@@ -69,11 +69,10 @@ function renderAllTime(data) {
   PLAYERS.forEach(name => { stats[name] = { wins: 0, total: 0 }; });
 
   data.forEach(season => {
-    const maxPts = Math.max(...season.players.map(p => p.points));
     season.players.forEach(p => {
       if (!stats[p.name]) return;
       stats[p.name].total += p.points;
-      if (p.points === maxPts) stats[p.name].wins++;
+      if (p.name === season.winner) stats[p.name].wins++;
     });
   });
 
@@ -105,7 +104,6 @@ function renderHistory(data) {
   const sorted = [...data].sort((a, b) => Number(b.year) - Number(a.year));
 
   sorted.forEach(season => {
-    const maxPts = Math.max(...season.players.map(p => p.points));
     const byName = {};
     season.players.forEach(p => { byName[p.name] = p.points; });
 
@@ -122,7 +120,7 @@ function renderHistory(data) {
 
     PLAYERS.forEach(name => {
       const pts = byName[name] ?? '—';
-      const isWinner = typeof pts === 'number' && pts === maxPts;
+      const isWinner = name === season.winner;
       const td = document.createElement('td');
       if (isWinner) td.className = 'hist-winner';
       td.textContent = pts;
