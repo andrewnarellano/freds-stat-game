@@ -87,11 +87,11 @@ function parseCSV(text) {
 }
 
 // ── Format detection ─────────────────────────────────────────────────────────
-// Old format (2020–2024): row 0 col 0 starts with "PLAYER WITH"
-//   — each person picked which Duke player would lead each stat category
-//   — tiebreaker = numeric guess at the actual stat value
-// New format (2025+): row 0 col 0 is empty; player names are column headers
-//   — fantasy draft: each person drafted a player per stat category
+// Old (2020–2024): row 0 col 0 starts with "PLAYER WITH"
+//   Each person picked which Duke player would lead each stat category.
+//   Tiebreaker = numeric guess at the actual stat value.
+// New (2025+): row 0 col 0 is empty; player names are column headers.
+//   Fantasy draft: each person drafted a Duke player per stat category.
 
 function isOldFormat(rows) {
   return /PLAYER WITH/i.test((rows[0] && rows[0][0]) || '');
@@ -124,20 +124,19 @@ function buildNewPicksHTML(rows) {
   const html = [];
   if (statItems.length) {
     html.push(sectionHead('Fantasy Draft — Stat Categories'));
-    statItems.forEach(item => html.push(pickBlock(item)));
+    html.push(buildStatTable(participants, statItems, false));
   }
   if (rfItems.length) {
     html.push(sectionHead('Random Facts Predictions'));
-    rfItems.forEach(item => html.push(pickBlock(item)));
+    rfItems.forEach(item => html.push(rfCatBlock(item)));
   }
   return html.join('') || '<p class="exp-empty">No picks found.</p>';
 }
 
 // 2020–2024 stat-leader format
 function buildOldPicksHTML(rows) {
-  // Row 0: "PLAYER WITH... Category Name" | "PARTICIPANT PickedPlayer" | ...
-  // Stat rows pair with a tiebreaker row: picks for first cat in row 0, rest in category rows
-  // RF rows follow "RANDOM FACTS" header
+  // Row 0: "PLAYER WITH... Category" | "PARTICIPANT PickedPlayer" | ...
+  // Stat rows pair with a tiebreaker row; RF section follows RANDOM FACTS header
 
   const rawHeaders = rows[0].slice(1).filter(h => h.trim());
   const participants = rawHeaders.map(h => {
@@ -151,7 +150,6 @@ function buildOldPicksHTML(rows) {
   const statItems = [];
   const rfItems = [];
 
-  // Seed first stat category from row 0 picks
   let cur = {
     name: firstCatName,
     picks: participants.map(p => ({ participant: p.name, value: p.pick, tb: null }))
@@ -175,7 +173,6 @@ function buildOldPicksHTML(rows) {
       continue;
     }
 
-    // Stat tiebreaker row (e.g. "PPG (tiebreaker)")
     if (/tiebreaker/i.test(c0)) {
       row.slice(1).forEach((val, idx) => {
         if (cur && cur.picks[idx]) cur.picks[idx].tb = val.trim() || null;
@@ -183,7 +180,6 @@ function buildOldPicksHTML(rows) {
       statItems.push(cur);
       cur = null;
     } else {
-      // New stat category
       if (cur) statItems.push(cur);
       cur = {
         name: c0,
@@ -197,30 +193,67 @@ function buildOldPicksHTML(rows) {
   }
   if (cur) statItems.push(cur);
 
+  const pNames = participants.map(p => p.name);
   const html = [];
   if (statItems.length) {
     html.push(sectionHead('Stat Leader Picks'));
-    statItems.forEach(item => {
-      const rows = item.picks.map(p => {
-        const parts = [];
-        if (p.value) parts.push(`<span class="exp-pick-val">${p.value}</span>`);
-        if (p.tb)    parts.push(`<span class="exp-pick-tb">TB: ${p.tb}</span>`);
-        if (!parts.length) return null;
-        return `<div class="exp-pick-row"><span class="exp-pick-name">${p.participant}</span>${parts.join('')}</div>`;
-      }).filter(Boolean).join('');
-
-      html.push(`
-        <div class="exp-cat-block">
-          <div class="exp-cat-name">${item.name}</div>
-          <div class="exp-picks-list">${rows || '<span class="exp-empty-inline">No picks recorded</span>'}</div>
-        </div>`);
-    });
+    html.push(buildStatTable(pNames, statItems, true));
   }
   if (rfItems.length) {
     html.push(sectionHead('Random Facts Predictions'));
-    rfItems.forEach(item => html.push(pickBlock(item)));
+    rfItems.forEach(item => html.push(rfCatBlock(item)));
   }
   return html.join('') || '<p class="exp-empty">No picks found.</p>';
+}
+
+// ── Stat Table ────────────────────────────────────────────────────────────────
+
+function buildStatTable(participants, statItems, hasTiebreaker) {
+  const thCells = participants.map(p => `<th>${p}</th>`).join('');
+
+  const bodyRows = statItems.map(item => {
+    const cells = participants.map((_, idx) => {
+      const pick = item.picks[idx];
+      if (!pick) return '<td>—</td>';
+      const val = pick.value || '';
+      const tb  = hasTiebreaker ? (pick.tb || null) : null;
+      let inner;
+      if (val && tb)  inner = `${val}<br><span class="tb-val">TB: ${tb}</span>`;
+      else if (val)   inner = val;
+      else if (tb)    inner = `<span class="tb-only">TB: ${tb}</span>`;
+      else            inner = '<span style="color:var(--text-muted)">—</span>';
+      return `<td>${inner}</td>`;
+    }).join('');
+    return `<tr><td class="stat-cat-cell">${item.name}</td>${cells}</tr>`;
+  }).join('');
+
+  return `
+    <div class="exp-stat-wrap">
+      <table class="exp-stat-table">
+        <thead><tr><th class="stat-cat-cell">Category</th>${thCells}</tr></thead>
+        <tbody>${bodyRows}</tbody>
+      </table>
+    </div>`;
+}
+
+// ── RF Category Block ─────────────────────────────────────────────────────────
+
+function rfCatBlock(item) {
+  const pickRows = item.picks.map(p =>
+    p.value
+      ? `<div class="exp-pick-row"><span class="exp-pick-name">${p.participant}</span><span class="exp-pick-val">${p.value}</span></div>`
+      : null
+  ).filter(Boolean).join('');
+
+  const descHTML = item.desc
+    ? `<span class="exp-rf-desc">${item.desc}</span>`
+    : '';
+
+  return `
+    <div class="exp-rf-cat">
+      <div class="exp-rf-cat-header">${item.name}${descHTML}</div>
+      <div class="exp-rf-picks">${pickRows || '<span class="exp-empty-inline">No picks recorded</span>'}</div>
+    </div>`;
 }
 
 // ── Results Rendering ─────────────────────────────────────────────────────────
@@ -235,18 +268,9 @@ function buildResultsHTML(rows) {
     const c0 = (row[0] || '').trim();
     if (!c0) return;
 
-    if (/PLAYER WITH/i.test(c0)) {
-      html.push(sectionHead('Stat Leader Results'));
-      return;
-    }
-    if (/RANDOM FACTS/i.test(c0)) {
-      html.push(sectionHead('Random Facts Results'));
-      return;
-    }
-    if (/^TIEBREAKER$/i.test(c0)) {
-      html.push(sectionHead('Tiebreaker'));
-      return;
-    }
+    if (/PLAYER WITH/i.test(c0)) { html.push(sectionHead('Stat Leader Results')); return; }
+    if (/RANDOM FACTS/i.test(c0)) { html.push(sectionHead('Random Facts Results')); return; }
+    if (/^TIEBREAKER$/i.test(c0)) { html.push(sectionHead('Tiebreaker')); return; }
 
     const pairs = [];
     for (let j = 1; j < row.length; j++) {
@@ -270,25 +294,10 @@ function buildResultsHTML(rows) {
   return html.join('') || '<p class="exp-empty">No results data found.</p>';
 }
 
-// ── HTML Helpers ──────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
 function sectionHead(label) {
   return `<div class="exp-section-title">${label}</div>`;
-}
-
-function pickBlock(item) {
-  const rows = item.picks.map(p =>
-    p.value
-      ? `<div class="exp-pick-row"><span class="exp-pick-name">${p.participant}</span><span class="exp-pick-val">${p.value}</span></div>`
-      : null
-  ).filter(Boolean).join('');
-
-  return `
-    <div class="exp-cat-block">
-      <div class="exp-cat-name">${item.name}</div>
-      ${item.desc ? `<div class="exp-cat-desc">${item.desc}</div>` : ''}
-      <div class="exp-picks-list">${rows || '<span class="exp-empty-inline">No picks recorded</span>'}</div>
-    </div>`;
 }
 
 function shortName(raw) {
@@ -304,7 +313,7 @@ function titleCase(str) {
   return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : str;
 }
 
-// ── Auto-load from URL param (e.g. explorer.html?year=2024) ──────────────────
+// ── Auto-load from URL param ──────────────────────────────────────────────────
 
 const urlYear = new URLSearchParams(window.location.search).get('year');
 if (urlYear && yearSelect.querySelector(`option[value="${urlYear}"]`)) {
