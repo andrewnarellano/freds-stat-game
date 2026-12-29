@@ -706,8 +706,9 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
   text-align: left;
   font-weight: 600;
   color: var(--text);
-  white-space: nowrap;
+  white-space: normal;
   min-width: 140px;
+  max-width: 220px;
 }
 
 .exp-simple-table .actual-col {
@@ -717,19 +718,33 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 }
 
 .exp-simple-table .exp-section-row td {
-  background: #eef1f8;
-  color: var(--duke-blue);
-  font-size: 0.7rem;
+  background: var(--duke-blue);
+  color: var(--white);
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
   text-align: left;
-  padding: 7px 12px;
-  border-top: 1px solid var(--gray-border);
-  border-bottom: 1px solid var(--gray-border);
+  padding: 8px 12px;
+  border: none;
 }
 
-.exp-simple-table .exp-section-row:hover td { background: #eef1f8; }
+.exp-simple-table .exp-section-row:hover td { background: var(--duke-blue); }
+
+.exp-simple-table .exp-tiebreaker-row td {
+  background: #f0f1f5;
+  font-size: 0.8rem;
+}
+
+.exp-simple-table .exp-tiebreaker-row:hover td { background: #e8e9f2; }
+
+.exp-simple-table .exp-tiebreaker-row .cat-col {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.exp-simple-table .exp-tiebreaker-row td:not(.cat-col):not(.actual-col) {
+  text-align: right;
+}
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 

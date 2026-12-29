@@ -148,13 +148,14 @@ function renderNewTable(rows, resLookup) {
     if (!label) return '';
 
     if (/PLAYER WITH|RANDOM FACTS|TIEBREAKER/i.test(label)) {
-      const display = label.replace(/^PLAYER\s+WITH/i, 'Player With').replace(/\.+$/, '');
-      return `<tr class="exp-section-row"><td colspan="${colCount + 2}">${display}</td></tr>`;
+      return `<tr class="exp-section-row"><td colspan="${colCount + 2}">${label}</td></tr>`;
     }
 
+    const isTiebreaker = /\(tiebreaker\)/i.test(label);
+    const trClass = isTiebreaker ? ' class="exp-tiebreaker-row"' : '';
     const cells  = players.map((_, i) => `<td>${(row[i + 1] || '').trim()}</td>`).join('');
     const actual = getActual(resLookup, label);
-    return `<tr><td class="cat-col">${label}</td>${cells}<td class="actual-col">${actual}</td></tr>`;
+    return `<tr${trClass}><td class="cat-col">${label}</td>${cells}<td class="actual-col">${actual}</td></tr>`;
   }).filter(Boolean).join('');
 
   return tableWrap(thead, bodyRows, colCount);
@@ -180,12 +181,13 @@ function renderOldTable(rows, resLookup) {
   const bodyRows = [];
 
   // Section header for stat section
-  bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">Player With…</td></tr>`);
+  bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">PLAYER WITH...</td></tr>`);
 
   // First category row
   const firstCells  = firstPicks.map(p => `<td>${p}</td>`).join('');
   const firstActual = getActual(resLookup, firstCatLabel);
-  bodyRows.push(`<tr><td class="cat-col">${firstCatLabel}</td>${firstCells}<td class="actual-col">${firstActual}</td></tr>`);
+  const firstIsTb   = /\(tiebreaker\)/i.test(firstCatLabel);
+  bodyRows.push(`<tr${firstIsTb ? ' class="exp-tiebreaker-row"' : ''}><td class="cat-col">${firstCatLabel}</td>${firstCells}<td class="actual-col">${firstActual}</td></tr>`);
 
   // Remaining rows
   for (let i = 1; i < rows.length; i++) {
@@ -194,14 +196,14 @@ function renderOldTable(rows, resLookup) {
     if (!label) continue;
 
     if (/RANDOM FACTS|TIEBREAKER/i.test(label)) {
-      const display = label.replace(/\.+$/, '');
-      bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">${display}</td></tr>`);
+      bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">${label}</td></tr>`);
       continue;
     }
 
+    const isTb   = /\(tiebreaker\)/i.test(label);
     const cells  = players.map((_, idx) => `<td>${(row[idx + 1] || '').trim()}</td>`).join('');
     const actual = getActual(resLookup, label);
-    bodyRows.push(`<tr><td class="cat-col">${label}</td>${cells}<td class="actual-col">${actual}</td></tr>`);
+    bodyRows.push(`<tr${isTb ? ' class="exp-tiebreaker-row"' : ''}><td class="cat-col">${label}</td>${cells}<td class="actual-col">${actual}</td></tr>`);
   }
 
   return tableWrap(thead, bodyRows.join(''), colCount);
