@@ -700,7 +700,8 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 }
 
 .exp-simple-table tr:last-child td { border-bottom: none; }
-.exp-simple-table tr:hover td { background: var(--gray-bg); }
+.exp-simple-table tbody tr td { background: #f0f1f5; }
+.exp-simple-table tbody tr:hover td { background: #e4e6ef; }
 
 .exp-simple-table .cat-col {
   text-align: left;
@@ -731,11 +732,11 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 .exp-simple-table .exp-section-row:hover td { background: var(--duke-blue); }
 
 .exp-simple-table .exp-tiebreaker-row td {
-  background: #f0f1f5;
+  background: var(--white);
   font-size: 0.8rem;
 }
 
-.exp-simple-table .exp-tiebreaker-row:hover td { background: #e8e9f2; }
+.exp-simple-table .exp-tiebreaker-row:hover td { background: var(--gray-bg); }
 
 .exp-simple-table .exp-tiebreaker-row .cat-col {
   font-weight: 400;
