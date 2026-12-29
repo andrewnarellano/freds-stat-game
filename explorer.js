@@ -89,7 +89,7 @@ function parseCSV(text) {
 // ── Format detection ─────────────────────────────────────────────────────────
 // Old (2020–2024): row 0 col 0 starts with "PLAYER WITH"
 //   Each person picked which Duke player would lead each stat category.
-//   Tiebreaker = numeric guess at the actual stat value.
+//   Tiebreaker rows (e.g. "PPG (tiebreaker)") hold numeric guesses.
 // New (2025+): row 0 col 0 is empty; player names are column headers.
 //   Fantasy draft: each person drafted a Duke player per stat category.
 
@@ -121,23 +121,14 @@ function buildNewPicksHTML(rows) {
     (inRF ? rfItems : statItems).push({ name: shortName(c0), desc: descPart(c0), picks });
   }
 
-  const html = [];
-  if (statItems.length) {
-    html.push(sectionHead('Fantasy Draft — Stat Categories'));
-    html.push(buildStatTable(participants, statItems, false));
-  }
-  if (rfItems.length) {
-    html.push(sectionHead('Random Facts Predictions'));
-    rfItems.forEach(item => html.push(rfCatBlock(item)));
-  }
-  return html.join('') || '<p class="exp-empty">No picks found.</p>';
+  return twoSubcards(
+    'Fantasy Draft — Stat Categories', statItems.map(item => catBlock(item, false)),
+    'Random Facts Predictions',        rfItems.map(item => catBlock(item, false))
+  );
 }
 
 // 2020–2024 stat-leader format
 function buildOldPicksHTML(rows) {
-  // Row 0: "PLAYER WITH... Category" | "PARTICIPANT PickedPlayer" | ...
-  // Stat rows pair with a tiebreaker row; RF section follows RANDOM FACTS header
-
   const rawHeaders = rows[0].slice(1).filter(h => h.trim());
   const participants = rawHeaders.map(h => {
     const parts = h.trim().split(/\s+/);
@@ -147,8 +138,7 @@ function buildOldPicksHTML(rows) {
   const firstCatName = (rows[0][0] || '')
     .replace(/^PLAYER\s+WITH[\.\s,]*/i, '').trim() || 'Stat Category';
 
-  const statItems = [];
-  const rfItems = [];
+  const statItems = [], rfItems = [];
 
   let cur = {
     name: firstCatName,
@@ -193,67 +183,51 @@ function buildOldPicksHTML(rows) {
   }
   if (cur) statItems.push(cur);
 
-  const pNames = participants.map(p => p.name);
-  const html = [];
-  if (statItems.length) {
-    html.push(sectionHead('Stat Leader Picks'));
-    html.push(buildStatTable(pNames, statItems, true));
-  }
-  if (rfItems.length) {
-    html.push(sectionHead('Random Facts Predictions'));
-    rfItems.forEach(item => html.push(rfCatBlock(item)));
-  }
-  return html.join('') || '<p class="exp-empty">No picks found.</p>';
+  return twoSubcards(
+    'Stat Leader Picks',       statItems.map(item => catBlock(item, true)),
+    'Random Facts Predictions', rfItems.map(item => catBlock(item, false))
+  );
 }
 
-// ── Stat Table ────────────────────────────────────────────────────────────────
+// ── Category Block (used for both stat and RF) ────────────────────────────────
 
-function buildStatTable(participants, statItems, hasTiebreaker) {
-  const thCells = participants.map(p => `<th>${p}</th>`).join('');
+function catBlock(item, hasTiebreaker) {
+  const pickRows = item.picks.map(p => {
+    const hasVal = !!p.value;
+    const hasTb  = hasTiebreaker && !!p.tb;
+    if (!hasVal && !hasTb) return null;
 
-  const bodyRows = statItems.map(item => {
-    const cells = participants.map((_, idx) => {
-      const pick = item.picks[idx];
-      if (!pick) return '<td>—</td>';
-      const val = pick.value || '';
-      const tb  = hasTiebreaker ? (pick.tb || null) : null;
-      let inner;
-      if (val && tb)  inner = `${val}<br><span class="tb-val">TB: ${tb}</span>`;
-      else if (val)   inner = val;
-      else if (tb)    inner = `<span class="tb-only">TB: ${tb}</span>`;
-      else            inner = '<span style="color:var(--text-muted)">—</span>';
-      return `<td>${inner}</td>`;
-    }).join('');
-    return `<tr><td class="stat-cat-cell">${item.name}</td>${cells}</tr>`;
-  }).join('');
+    let display;
+    if (hasVal && hasTb) {
+      display = `<span class="exp-pick-val">${p.value}</span><span class="exp-pick-tb"> · TB: ${p.tb}</span>`;
+    } else if (hasVal) {
+      display = `<span class="exp-pick-val">${p.value}</span>`;
+    } else {
+      display = `<span class="exp-pick-val exp-pick-muted">TB: ${p.tb}</span>`;
+    }
 
-  return `
-    <div class="exp-stat-wrap">
-      <table class="exp-stat-table">
-        <thead><tr><th class="stat-cat-cell">Category</th>${thCells}</tr></thead>
-        <tbody>${bodyRows}</tbody>
-      </table>
-    </div>`;
-}
+    return `<div class="exp-pick-row"><span class="exp-pick-name">${p.participant}</span>${display}</div>`;
+  }).filter(Boolean).join('');
 
-// ── RF Category Block ─────────────────────────────────────────────────────────
-
-function rfCatBlock(item) {
-  const pickRows = item.picks.map(p =>
-    p.value
-      ? `<div class="exp-pick-row"><span class="exp-pick-name">${p.participant}</span><span class="exp-pick-val">${p.value}</span></div>`
-      : null
-  ).filter(Boolean).join('');
-
-  const descHTML = item.desc
-    ? `<span class="exp-rf-desc">${item.desc}</span>`
-    : '';
+  const descHTML = item.desc ? `<span class="exp-rf-desc">${item.desc}</span>` : '';
 
   return `
     <div class="exp-rf-cat">
       <div class="exp-rf-cat-header">${item.name}${descHTML}</div>
       <div class="exp-rf-picks">${pickRows || '<span class="exp-empty-inline">No picks recorded</span>'}</div>
     </div>`;
+}
+
+// ── Two-subcard layout ────────────────────────────────────────────────────────
+
+function twoSubcards(titleA, blocksA, titleB, blocksB) {
+  const cardA = blocksA.length
+    ? `<div class="exp-subcard"><div class="exp-subcard-header">${titleA}</div>${blocksA.join('')}</div>`
+    : '';
+  const cardB = blocksB.length
+    ? `<div class="exp-subcard"><div class="exp-subcard-header">${titleB}</div>${blocksB.join('')}</div>`
+    : '';
+  return `<div class="exp-subcards">${cardA}${cardB}</div>`;
 }
 
 // ── Results Rendering ─────────────────────────────────────────────────────────
@@ -267,10 +241,9 @@ function buildResultsHTML(rows) {
   rows.slice(1).forEach(row => {
     const c0 = (row[0] || '').trim();
     if (!c0) return;
-
-    if (/PLAYER WITH/i.test(c0)) { html.push(sectionHead('Stat Leader Results')); return; }
+    if (/PLAYER WITH/i.test(c0))  { html.push(sectionHead('Stat Leader Results'));  return; }
     if (/RANDOM FACTS/i.test(c0)) { html.push(sectionHead('Random Facts Results')); return; }
-    if (/^TIEBREAKER$/i.test(c0)) { html.push(sectionHead('Tiebreaker')); return; }
+    if (/^TIEBREAKER$/i.test(c0)) { html.push(sectionHead('Tiebreaker'));            return; }
 
     const pairs = [];
     for (let j = 1; j < row.length; j++) {

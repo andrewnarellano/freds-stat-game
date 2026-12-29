@@ -555,36 +555,32 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
   border-bottom: 1px solid var(--gray-border);
 }
 
-/* ── Stat table ──────────────────────────────────────────────────────────── */
+/* ── Two-subcard layout ──────────────────────────────────────────────────── */
 
-.exp-stat-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+.exp-subcards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
 }
 
-.exp-stat-table {
-  width: 100%;
-  min-width: 360px;
+.exp-subcard {
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
-.exp-stat-table td { text-align: left; }
-
-.stat-cat-cell {
-  font-weight: 600;
-  white-space: nowrap;
+.exp-subcard-header {
+  background: var(--duke-blue);
+  color: var(--white);
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
-.tb-val {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.tb-only {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-/* ── Random Facts section ────────────────────────────────────────────────── */
+/* ── Category blocks (stat + RF share same style) ────────────────────────── */
 
 .exp-rf-cat {
   border-bottom: 1px solid var(--gray-border);
@@ -630,6 +626,7 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 }
 
 .exp-pick-val { flex: 1; }
+.exp-pick-muted { color: var(--text-muted); }
 
 .exp-empty-inline {
   font-size: 0.75rem;
