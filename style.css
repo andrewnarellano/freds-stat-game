@@ -541,14 +541,91 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 .exp-tab:hover { color: var(--white); }
 .exp-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
 
-.exp-section-header td {
-  background: #eef1f8 !important;
-  color: var(--duke-blue);
+/* Explorer card layout */
+.exp-section-title {
+  padding: 7px 20px;
+  font-size: 0.7rem;
   font-weight: 700;
-  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
+  color: var(--duke-blue);
+  background: #eef1f8;
+  border-top: 1px solid var(--gray-border);
+  border-bottom: 1px solid var(--gray-border);
 }
+
+.exp-cat-block {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--gray-border);
+}
+.exp-cat-block:last-child { border-bottom: none; }
+
+.exp-cat-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.exp-cat-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.exp-picks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.exp-pick-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.exp-pick-name {
+  font-weight: 700;
+  color: var(--duke-blue);
+  width: 62px;
+  flex-shrink: 0;
+}
+
+.exp-pick-val { flex: 1; }
+
+.exp-pick-tb {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.exp-empty-inline {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Results display */
+.res-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.res-hdr {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.res-val { color: var(--text); }
+
+.res-sep { color: var(--gray-border); }
 
 .exp-empty {
   padding: 20px;
@@ -576,6 +653,9 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 .card-body table {
   min-width: 560px;
 }
+
+/* History and explorer don't need forced width */
+#history-table { min-width: 0; }
 
 @media (max-width: 768px) {
   .standings-body { flex-direction: column; }
