@@ -664,6 +664,73 @@ tr:hover .season-link { text-decoration-color: var(--duke-blue); }
   font-size: 0.85rem;
 }
 
+/* ── Explorer simple table ───────────────────────────────────────────────── */
+
+.exp-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.exp-simple-table {
+  min-width: 0;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.exp-simple-table th {
+  background: var(--duke-dark);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.exp-simple-table th:first-child { text-align: left; }
+
+.exp-simple-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray-border);
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.exp-simple-table tr:last-child td { border-bottom: none; }
+.exp-simple-table tr:hover td { background: var(--gray-bg); }
+
+.exp-simple-table .cat-col {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+.exp-simple-table .actual-col {
+  font-weight: 700;
+  color: var(--duke-blue);
+  white-space: nowrap;
+}
+
+.exp-simple-table .exp-section-row td {
+  background: #eef1f8;
+  color: var(--duke-blue);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+  padding: 7px 12px;
+  border-top: 1px solid var(--gray-border);
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.exp-simple-table .exp-section-row:hover td { background: #eef1f8; }
+
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
 /* Scroll hint: faint right shadow when table overflows */

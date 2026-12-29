@@ -44,9 +44,12 @@ async function loadYear(year) {
 
     if (!picksRes.ok) throw new Error('Failed to load picks');
 
-    picksDiv.innerHTML   = buildPicksHTML(parseCSV(await picksRes.text()));
-    resultsDiv.innerHTML = (resultsRes && resultsRes.ok)
-      ? buildResultsHTML(parseCSV(await resultsRes.text()))
+    const picksRows   = parseCSV(await picksRes.text());
+    const resultsRows = (resultsRes && resultsRes.ok) ? parseCSV(await resultsRes.text()) : [];
+
+    picksDiv.innerHTML   = buildPicksHTML(picksRows, resultsRows);
+    resultsDiv.innerHTML = resultsRows.length
+      ? buildResultsHTML(resultsRows)
       : '<p class="exp-empty">No results data available for this season.</p>';
 
     statusEl.textContent = '';
@@ -86,157 +89,141 @@ function parseCSV(text) {
   return rows;
 }
 
-// ── Format detection ─────────────────────────────────────────────────────────
-// Old (2020–2024): row 0 col 0 starts with "PLAYER WITH"
-//   Each person picked which Duke player would lead each stat category.
-//   Tiebreaker rows (e.g. "PPG (tiebreaker)") hold numeric guesses.
-// New (2025+): row 0 col 0 is empty; player names are column headers.
-//   Fantasy draft: each person drafted a Duke player per stat category.
+// ── Results lookup (col F = index 5) ─────────────────────────────────────────
 
-function isOldFormat(rows) {
-  return /PLAYER WITH/i.test((rows[0] && rows[0][0]) || '');
+function buildResLookup(resultsRows) {
+  const lookup = {};
+  resultsRows.forEach(row => {
+    const raw = (row[0] || '').trim();
+    if (!raw) return;
+    const val = (row[5] || '').trim().replace(/^RESULTS\s*/i, '');
+    if (!val) return;
+    // Index by exact label
+    lookup[raw.toLowerCase()] = val;
+    // Also index by label stripped of "PLAYER WITH..." prefix, so stat
+    // categories that live in that combined row still get a lookup match
+    if (/PLAYER WITH/i.test(raw)) {
+      const catName = raw.replace(/^PLAYER\s+WITH[\.\s,]*/i, '').trim();
+      if (catName) lookup[catName.toLowerCase()] = val;
+    }
+  });
+  return lookup;
+}
+
+function getActual(lookup, label) {
+  if (!label) return '';
+  return lookup[label.toLowerCase()] || '';
 }
 
 // ── Picks Rendering ──────────────────────────────────────────────────────────
+// Render the picks CSV as a plain table with an Actual column from results.
+// Two formats exist in the spreadsheet:
+//   Clean (2023+): row 0 is empty + player names; data starts row 1
+//   Old   (≤2022): row 0 combines "PLAYER WITH… cat" with "PLAYER pick" headers
 
-function buildPicksHTML(rows) {
-  if (!rows.length) return '<p class="exp-empty">No data.</p>';
-  return isOldFormat(rows) ? buildOldPicksHTML(rows) : buildNewPicksHTML(rows);
+function buildPicksHTML(picksRows, resultsRows) {
+  if (!picksRows.length) return '<p class="exp-empty">No data.</p>';
+
+  const resLookup  = buildResLookup(resultsRows);
+  const isOld      = /PLAYER WITH/i.test((picksRows[0][0] || '').trim());
+
+  return isOld
+    ? renderOldTable(picksRows, resLookup)
+    : renderNewTable(picksRows, resLookup);
 }
 
-// 2025+ draft format
-function buildNewPicksHTML(rows) {
-  const participants = rows[0].slice(1).map(h => h.trim()).filter(Boolean);
-  const statItems = [], rfItems = [];
-  let inRF = false;
+// Clean format: row 0 = ["", "INDY", "GODWIN", "RUSE", "REEM"]
+function renderNewTable(rows, resLookup) {
+  const players  = rows[0].slice(1).map(h => h.trim()).filter(Boolean);
+  const colCount = players.length;
 
-  for (let i = 1; i < rows.length; i++) {
-    const row = rows[i];
-    const c0 = (row[0] || '').trim();
-    if (!c0 || /PLAYER WITH/i.test(c0)) continue;
-    if (/RANDOM FACTS/i.test(c0)) { inRF = true; continue; }
-    if (/^TIEBREAKER$/i.test(c0)) continue;
+  const thead = `<thead><tr>
+    <th class="cat-col"></th>
+    ${players.map(p => `<th>${p}</th>`).join('')}
+    <th class="actual-col">Actual</th>
+  </tr></thead>`;
 
-    const picks = participants.map((p, idx) => ({ participant: p, value: (row[idx + 1] || '').trim() }));
-    (inRF ? rfItems : statItems).push({ name: shortName(c0), desc: descPart(c0), picks });
-  }
+  const bodyRows = rows.slice(1).map(row => {
+    const label = (row[0] || '').trim();
+    if (!label) return '';
 
-  return twoSubcards(
-    'Fantasy Draft — Stat Categories', statItems.map(item => catBlock(item, false)),
-    'Random Facts Predictions',        rfItems.map(item => catBlock(item, false))
-  );
+    if (/PLAYER WITH|RANDOM FACTS|TIEBREAKER/i.test(label)) {
+      const display = label.replace(/^PLAYER\s+WITH/i, 'Player With').replace(/\.+$/, '');
+      return `<tr class="exp-section-row"><td colspan="${colCount + 2}">${display}</td></tr>`;
+    }
+
+    const cells  = players.map((_, i) => `<td>${(row[i + 1] || '').trim()}</td>`).join('');
+    const actual = getActual(resLookup, label);
+    return `<tr><td class="cat-col">${label}</td>${cells}<td class="actual-col">${actual}</td></tr>`;
+  }).filter(Boolean).join('');
+
+  return tableWrap(thead, bodyRows, colCount);
 }
 
-// 2020–2024 stat-leader format
-function buildOldPicksHTML(rows) {
+// Old format: row 0 = ["PLAYER WITH… cat", "P1 pick", "P2 pick", …]
+function renderOldTable(rows, resLookup) {
   const rawHeaders = rows[0].slice(1).filter(h => h.trim());
-  const participants = rawHeaders.map(h => {
-    const parts = h.trim().split(/\s+/);
-    return { name: titleCase(parts[0]), pick: parts.slice(1).join(' ') };
-  });
+  // Player names are the first word of each header cell
+  const players    = rawHeaders.map(h => titleCase(h.trim().split(/\s+/)[0]));
+  const colCount   = players.length;
 
-  const firstCatName = (rows[0][0] || '')
-    .replace(/^PLAYER\s+WITH[\.\s,]*/i, '').trim() || 'Stat Category';
+  const thead = `<thead><tr>
+    <th class="cat-col"></th>
+    ${players.map(p => `<th>${p}</th>`).join('')}
+    <th class="actual-col">Actual</th>
+  </tr></thead>`;
 
-  const statItems = [], rfItems = [];
+  // First row is section header + first stat category combined
+  const firstCatLabel = (rows[0][0] || '').replace(/^PLAYER\s+WITH[\.\s,]*/i, '').trim();
+  const firstPicks    = rawHeaders.map(h => h.trim().split(/\s+/).slice(1).join(' '));
 
-  let cur = {
-    name: firstCatName,
-    picks: participants.map(p => ({ participant: p.name, value: p.pick, tb: null }))
-  };
-  let inRF = false;
+  const bodyRows = [];
 
+  // Section header for stat section
+  bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">Player With…</td></tr>`);
+
+  // First category row
+  const firstCells  = firstPicks.map(p => `<td>${p}</td>`).join('');
+  const firstActual = getActual(resLookup, firstCatLabel);
+  bodyRows.push(`<tr><td class="cat-col">${firstCatLabel}</td>${firstCells}<td class="actual-col">${firstActual}</td></tr>`);
+
+  // Remaining rows
   for (let i = 1; i < rows.length; i++) {
-    const row = rows[i];
-    const c0 = (row[0] || '').trim();
-    if (!c0) continue;
+    const row   = rows[i];
+    const label = (row[0] || '').trim();
+    if (!label) continue;
 
-    if (/RANDOM FACTS/i.test(c0)) { inRF = true; continue; }
-    if (/^TIEBREAKER$/i.test(c0)) continue;
-
-    if (inRF) {
-      rfItems.push({
-        name: shortName(c0),
-        desc: descPart(c0),
-        picks: participants.map((p, idx) => ({ participant: p.name, value: (row[idx + 1] || '').trim() }))
-      });
+    if (/RANDOM FACTS|TIEBREAKER/i.test(label)) {
+      const display = label.replace(/\.+$/, '');
+      bodyRows.push(`<tr class="exp-section-row"><td colspan="${colCount + 2}">${display}</td></tr>`);
       continue;
     }
 
-    if (/tiebreaker/i.test(c0)) {
-      row.slice(1).forEach((val, idx) => {
-        if (cur && cur.picks[idx]) cur.picks[idx].tb = val.trim() || null;
-      });
-      statItems.push(cur);
-      cur = null;
-    } else {
-      if (cur) statItems.push(cur);
-      cur = {
-        name: c0,
-        picks: participants.map((p, idx) => ({
-          participant: p.name,
-          value: (row[idx + 1] || '').trim(),
-          tb: null
-        }))
-      };
-    }
+    const cells  = players.map((_, idx) => `<td>${(row[idx + 1] || '').trim()}</td>`).join('');
+    const actual = getActual(resLookup, label);
+    bodyRows.push(`<tr><td class="cat-col">${label}</td>${cells}<td class="actual-col">${actual}</td></tr>`);
   }
-  if (cur) statItems.push(cur);
 
-  return twoSubcards(
-    'Stat Leader Picks',       statItems.map(item => catBlock(item, true)),
-    'Random Facts Predictions', rfItems.map(item => catBlock(item, false))
-  );
+  return tableWrap(thead, bodyRows.join(''), colCount);
 }
 
-// ── Category Block (used for both stat and RF) ────────────────────────────────
-
-function catBlock(item, hasTiebreaker) {
-  const pickRows = item.picks.map(p => {
-    const hasVal = !!p.value;
-    const hasTb  = hasTiebreaker && !!p.tb;
-    if (!hasVal && !hasTb) return null;
-
-    let display;
-    if (hasVal && hasTb) {
-      display = `<span class="exp-pick-val">${p.value}</span><span class="exp-pick-tb"> · TB: ${p.tb}</span>`;
-    } else if (hasVal) {
-      display = `<span class="exp-pick-val">${p.value}</span>`;
-    } else {
-      display = `<span class="exp-pick-val exp-pick-muted">TB: ${p.tb}</span>`;
-    }
-
-    return `<div class="exp-pick-row"><span class="exp-pick-name">${p.participant}</span>${display}</div>`;
-  }).filter(Boolean).join('');
-
-  const descHTML = item.desc ? `<span class="exp-rf-desc">${item.desc}</span>` : '';
-
+function tableWrap(thead, tbody, colCount) {
   return `
-    <div class="exp-rf-cat">
-      <div class="exp-rf-cat-header">${item.name}${descHTML}</div>
-      <div class="exp-rf-picks">${pickRows || '<span class="exp-empty-inline">No picks recorded</span>'}</div>
+    <div class="exp-table-wrap">
+      <table class="exp-simple-table">
+        ${thead}
+        <tbody>${tbody}</tbody>
+      </table>
     </div>`;
 }
 
-// ── Two-subcard layout ────────────────────────────────────────────────────────
-
-function twoSubcards(titleA, blocksA, titleB, blocksB) {
-  const cardA = blocksA.length
-    ? `<div class="exp-subcard"><div class="exp-subcard-header">${titleA}</div>${blocksA.join('')}</div>`
-    : '';
-  const cardB = blocksB.length
-    ? `<div class="exp-subcard"><div class="exp-subcard-header">${titleB}</div>${blocksB.join('')}</div>`
-    : '';
-  return `<div class="exp-subcards">${cardA}${cardB}</div>`;
-}
-
-// ── Results Rendering ─────────────────────────────────────────────────────────
+// ── Results tab rendering (raw view) ─────────────────────────────────────────
 
 function buildResultsHTML(rows) {
   if (!rows.length) return '<p class="exp-empty">No data.</p>';
 
   const headers = rows[0];
-  const html = [];
+  const html    = [];
 
   rows.slice(1).forEach(row => {
     const c0 = (row[0] || '').trim();
@@ -258,8 +245,7 @@ function buildResultsHTML(rows) {
 
     html.push(`
       <div class="exp-cat-block">
-        <div class="exp-cat-name">${shortName(c0)}</div>
-        ${descPart(c0) ? `<div class="exp-cat-desc">${descPart(c0)}</div>` : ''}
+        <div class="exp-cat-name">${c0}</div>
         <div class="res-pairs">${pairs.join('<span class="res-sep"> · </span>')}</div>
       </div>`);
   });
@@ -267,19 +253,8 @@ function buildResultsHTML(rows) {
   return html.join('') || '<p class="exp-empty">No results data found.</p>';
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
 function sectionHead(label) {
   return `<div class="exp-section-title">${label}</div>`;
-}
-
-function shortName(raw) {
-  return raw.replace(/\s*\([^)]*\)\s*$/, '').trim() || raw;
-}
-
-function descPart(raw) {
-  const m = raw.match(/\(([^)]+)\)\s*$/);
-  return m ? m[1] : '';
 }
 
 function titleCase(str) {
