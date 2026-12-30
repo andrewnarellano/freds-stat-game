@@ -87,7 +87,7 @@ function renderAllTime(data) {
     const avg = (s.total / data.length).toFixed(1);
     const div = document.createElement('div');
     div.className = 'alltime-card';
-    const stars = s.wins > 0 ? `<div class="at-stars">${'★'.repeat(s.wins)}</div>` : `<div class="at-stars at-stars-empty"></div>`;
+    const stars = `<div class="at-stars">${'★'.repeat(s.wins) || '&nbsp;'}</div>`;
     div.innerHTML = `
       ${stars}
       <div class="at-name">${name}</div>

@@ -422,13 +422,10 @@ tr.leader .rank::before { content: ""; }
 
 .at-stars {
   font-size: 1.1rem;
-  color: #c9a227;
+  color: var(--gold);
   letter-spacing: 2px;
   margin-bottom: 4px;
-  min-height: 1.4em;
 }
-
-.at-stars-empty { visibility: hidden; }
 
 .at-name {
   font-size: 1rem;
