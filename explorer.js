@@ -1,5 +1,3 @@
-const SHEET_ID = '1CTOCoZNqtP6rLaHwG0KsqXgroCS0oaaqxb7awWyxXUc';
-
 const SEASON_LABELS = {
   '2025': '2025–26', '2024': '2024–25', '2023': '2023–24',
   '2022': '2022–23', '2021': '2021–22', '2020': '2020–21'
@@ -22,12 +20,10 @@ async function loadYear(year) {
   explorerCard.style.display = 'none';
   yearLabel.textContent = SEASON_LABELS[year] || year;
 
-  const base = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=`;
-
   try {
     const [picksRes, resultsRes] = await Promise.all([
-      fetch(base + encodeURIComponent(year)),
-      fetch(base + encodeURIComponent(year + ' Results')).catch(() => null)
+      fetch(`data/picks/${year}.csv`),
+      fetch(`data/results/${year}.csv`).catch(() => null)
     ]);
 
     if (!picksRes.ok) throw new Error('Failed to load picks');
@@ -77,13 +73,9 @@ function buildResLookup(resultsRows) {
   resultsRows.forEach(row => {
     const raw = (row[0] || '').trim();
     if (!raw) return;
-    const val = (row[5] || '').trim().replace(/^RESULTS\s*/i, '');
+    const val = (row[1] || '').trim();
     if (!val) return;
     lookup[raw.toLowerCase()] = val;
-    if (/PLAYER WITH/i.test(raw)) {
-      const catName = raw.replace(/^PLAYER\s+WITH[\.\s,]*/i, '').trim();
-      if (catName) lookup[catName.toLowerCase()] = val;
-    }
   });
   return lookup;
 }
