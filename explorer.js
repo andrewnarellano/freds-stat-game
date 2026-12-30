@@ -202,7 +202,7 @@ function titleCase(str) {
 // ── Auto-load from URL param ──────────────────────────────────────────────────
 
 const urlYear = new URLSearchParams(window.location.search).get('year');
-if (urlYear && yearSelect.querySelector(`option[value="${urlYear}"]`)) {
-  yearSelect.value = urlYear;
-  loadYear(urlYear);
-}
+const initYear = (urlYear && yearSelect.querySelector(`option[value="${urlYear}"]`))
+  ? urlYear
+  : yearSelect.value;
+if (initYear) loadYear(initYear);
