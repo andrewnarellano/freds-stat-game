@@ -709,7 +709,7 @@ tr.leader .rank::before { content: ""; }
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.5px;
-  text-align: center;
+  text-align: left;
   padding: 8px 12px;
   border: none;
 }
