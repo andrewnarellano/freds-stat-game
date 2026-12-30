@@ -702,7 +702,7 @@ tr.leader .rank::before { content: ""; }
 
 .exp-simple-table .actual-col {
   font-weight: 700;
-  color: #111827;
+  color: #c9a227;
   white-space: nowrap;
 }
 
