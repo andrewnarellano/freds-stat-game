@@ -21,9 +21,10 @@ async function loadYear(year) {
   yearLabel.textContent = SEASON_LABELS[year] || year;
 
   try {
+    const v = '20261230';
     const [picksRes, resultsRes] = await Promise.all([
-      fetch(`data/picks/${year}.csv`),
-      fetch(`data/results/${year}.csv`).catch(() => null)
+      fetch(`data/picks/${year}.csv?v=${v}`),
+      fetch(`data/results/${year}.csv?v=${v}`).catch(() => null)
     ]);
 
     if (!picksRes.ok) throw new Error('Failed to load picks');
