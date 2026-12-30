@@ -420,16 +420,15 @@ tr.leader .rank::before { content: ""; }
   text-align: center;
 }
 
-.alltime-leader { background: #fdf8ed; }
-
-.at-rank {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #d8dde8;
-  margin-bottom: 2px;
+.at-stars {
+  font-size: 1.1rem;
+  color: #c9a227;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  min-height: 1.4em;
 }
 
-.alltime-leader .at-rank { color: var(--gold); }
+.at-stars-empty { visibility: hidden; }
 
 .at-name {
   font-size: 1rem;
@@ -437,8 +436,6 @@ tr.leader .rank::before { content: ""; }
   margin-bottom: 14px;
   color: var(--text);
 }
-
-.alltime-leader .at-name { color: var(--duke-blue); }
 
 .at-stats {
   display: flex;
@@ -475,15 +472,6 @@ tr.leader .rank::before { content: ""; }
   color: var(--duke-blue);
 }
 
-.season-link {
-  color: var(--duke-blue);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  text-decoration-color: rgba(0,48,135,0.3);
-}
-
-tr:hover .season-link { text-decoration-color: var(--duke-blue); }
 
 /* ── Explorer ────────────────────────────────────────────────────────────── */
 

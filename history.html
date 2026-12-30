@@ -18,7 +18,7 @@
 <nav class="page-nav">
   <a href="index.html">Current Season</a>
   <a href="history.html" class="active">History</a>
-  <a href="explorer.html">Entry Archives
+  <a href="explorer.html">Entry Archives</a>
 </nav>
 
 <main>
@@ -34,7 +34,7 @@
   <div class="card">
     <div class="card-header">
       <h2>Year-by-Year Results</h2>
-      <span class="subtitle">Points scored each season · click a season to explore picks</span>
+      <span class="subtitle">Points scored each season</span>
     </div>
     <div class="card-body">
       <table id="history-table">
@@ -86,9 +86,10 @@ function renderAllTime(data) {
     const s = stats[name];
     const avg = (s.total / data.length).toFixed(1);
     const div = document.createElement('div');
-    div.className = `alltime-card${i === 0 ? ' alltime-leader' : ''}`;
+    div.className = 'alltime-card';
+    const stars = s.wins > 0 ? `<div class="at-stars">${'★'.repeat(s.wins)}</div>` : `<div class="at-stars at-stars-empty"></div>`;
     div.innerHTML = `
-      <div class="at-rank">#${i + 1}</div>
+      ${stars}
       <div class="at-name">${name}</div>
       <div class="at-stats">
         <div class="at-stat"><span class="at-val">${s.wins}</span><span class="at-label">Wins</span></div>
@@ -108,14 +109,9 @@ function renderHistory(data) {
     season.players.forEach(p => { byName[p.name] = p.points; });
 
     const tr = document.createElement('tr');
-    tr.style.cursor = 'pointer';
-    tr.title = `Explore ${season.season} picks`;
-    tr.addEventListener('click', () => {
-      window.location.href = `explorer.html?year=${season.year}`;
-    });
 
     const yearTd = document.createElement('td');
-    yearTd.innerHTML = `<span class="season-link">${season.season}</span>`;
+    yearTd.textContent = season.season;
     tr.appendChild(yearTd);
 
     PLAYERS.forEach(name => {
