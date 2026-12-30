@@ -700,7 +700,8 @@ tr.leader .rank::before { content: ""; }
 .exp-simple-table .actual-col {
   font-weight: 700;
   color: #c9a227;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 160px;
 }
 
 .exp-simple-table .exp-section-row td {
