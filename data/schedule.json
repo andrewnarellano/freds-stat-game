@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31T19:11:40Z",
+  "last_updated": "2026-12-31T19:14:19Z",
   "wins": 12,
   "losses": 2,
   "games": [
@@ -24,7 +24,7 @@
     {
       "date": "Tue, Nov 10, 2026",
       "location": "Neutral",
-      "opponent": "Michigan State(5)",
+      "opponent": "Michigan State",
       "opp_rank": "5",
       "result": "L",
       "duke_pts": 73,
@@ -42,7 +42,7 @@
     {
       "date": "Tue, Nov 17, 2026",
       "location": "Home",
-      "opponent": "Illinois(10)",
+      "opponent": "Illinois",
       "opp_rank": "10",
       "result": "L",
       "duke_pts": 78,
@@ -60,7 +60,7 @@
     {
       "date": "Wed, Nov 25, 2026",
       "location": "Neutral",
-      "opponent": "Connecticut(10)",
+      "opponent": "Connecticut",
       "opp_rank": "10",
       "result": "W",
       "duke_pts": 77,
@@ -69,7 +69,7 @@
     {
       "date": "Tue, Dec 1, 2026",
       "location": "Away",
-      "opponent": "Florida(3)",
+      "opponent": "Florida",
       "opp_rank": "3",
       "result": "W",
       "duke_pts": 74,
@@ -114,7 +114,7 @@
     {
       "date": "Mon, Dec 21, 2026",
       "location": "Neutral",
-      "opponent": "Texas Tech(16)",
+      "opponent": "Texas Tech",
       "opp_rank": "16",
       "result": "W",
       "duke_pts": 68,
@@ -204,7 +204,7 @@
     {
       "date": "Mon, Feb 1, 2027",
       "location": "Home",
-      "opponent": "Miami (FL)(18)",
+      "opponent": "Miami (FL)",
       "opp_rank": "18",
       "result": "",
       "duke_pts": null,
@@ -213,7 +213,7 @@
     {
       "date": "Sat, Feb 6, 2027",
       "location": "Away",
-      "opponent": "Virginia(7)",
+      "opponent": "Virginia",
       "opp_rank": "7",
       "result": "",
       "duke_pts": null,
@@ -276,7 +276,7 @@
     {
       "date": "Mon, Mar 1, 2027",
       "location": "Home",
-      "opponent": "Virginia(7)",
+      "opponent": "Virginia",
       "opp_rank": "7",
       "result": "",
       "duke_pts": null,

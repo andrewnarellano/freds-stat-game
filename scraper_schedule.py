@@ -66,10 +66,13 @@ def scrape_schedule(soup):
 
         loc_label = "Away" if loc == "@" else ("Neutral" if loc == "N" else "Home")
 
+        # Strip trailing rank suffix already embedded in name, e.g. "Michigan State(5)" → "Michigan State"
+        opp_clean = re.sub(r'\(\d+\)$', '', opp).strip()
+
         game = {
             "date":      date_str,
             "location":  loc_label,
-            "opponent":  opp,
+            "opponent":  opp_clean,
             "opp_rank":  rank,
             "result":    result,
             "duke_pts":  int(pts)     if pts.isdigit()     else None,
