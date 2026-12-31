@@ -470,6 +470,21 @@ tr.leader .rank::before { content: ""; }
 }
 
 
+/* ── Schedule ────────────────────────────────────────────────────────────── */
+
+#sched-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+#sched-table th { background: var(--duke-dark); color: rgba(255,255,255,0.85); padding: 8px 10px; text-align: left; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+#sched-table td { padding: 7px 10px; border-bottom: 1px solid var(--gray-border); }
+#sched-table tr:last-child td { border-bottom: none; }
+#sched-table tr:hover td { background: #f4f6fb; }
+.sched-date  { white-space: nowrap; color: var(--text-muted); width: 100px; }
+.sched-loc   { color: var(--text-muted); font-size: 0.75rem; width: 20px; text-align: center; }
+.sched-opp   { font-weight: 500; }
+.sched-result { white-space: nowrap; font-weight: 700; }
+.sched-win   { color: #1a7a3a; }
+.sched-loss  { color: #c0392b; }
+.sched-future td { color: var(--text-muted); }
+
 /* ── Explorer ────────────────────────────────────────────────────────────── */
 
 .exp-selector-row {

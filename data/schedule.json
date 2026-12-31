@@ -1,0 +1,295 @@
+{
+  "last_updated": "2026-12-31T18:51:00Z",
+  "wins": 12,
+  "losses": 2,
+  "games": [
+    {
+      "date": "Mon, Nov 2, 2026",
+      "location": "Home",
+      "opponent": "Army",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 84,
+      "opp_pts": 50
+    },
+    {
+      "date": "Thu, Nov 5, 2026",
+      "location": "Home",
+      "opponent": "Coastal Carolina",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 113,
+      "opp_pts": 52
+    },
+    {
+      "date": "Tue, Nov 10, 2026",
+      "location": "Neutral",
+      "opponent": "Michigan State(5)",
+      "opp_rank": "5",
+      "result": "L",
+      "duke_pts": 73,
+      "opp_pts": 79
+    },
+    {
+      "date": "Fri, Nov 13, 2026",
+      "location": "Home",
+      "opponent": "Southern Illinois\u00e2\u0080\u0093Edwardsville",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 90,
+      "opp_pts": 47
+    },
+    {
+      "date": "Tue, Nov 17, 2026",
+      "location": "Home",
+      "opponent": "Illinois(10)",
+      "opp_rank": "10",
+      "result": "L",
+      "duke_pts": 78,
+      "opp_pts": 99
+    },
+    {
+      "date": "Sat, Nov 21, 2026",
+      "location": "Neutral",
+      "opponent": "Washington State",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 78,
+      "opp_pts": 74
+    },
+    {
+      "date": "Wed, Nov 25, 2026",
+      "location": "Neutral",
+      "opponent": "Connecticut(10)",
+      "opp_rank": "10",
+      "result": "W",
+      "duke_pts": 77,
+      "opp_pts": 63
+    },
+    {
+      "date": "Tue, Dec 1, 2026",
+      "location": "Away",
+      "opponent": "Florida(3)",
+      "opp_rank": "3",
+      "result": "W",
+      "duke_pts": 74,
+      "opp_pts": 63
+    },
+    {
+      "date": "Fri, Dec 4, 2026",
+      "location": "Home",
+      "opponent": "Harvard",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 78,
+      "opp_pts": 46
+    },
+    {
+      "date": "Tue, Dec 8, 2026",
+      "location": "Neutral",
+      "opponent": "Georgia",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 74,
+      "opp_pts": 63
+    },
+    {
+      "date": "Tue, Dec 15, 2026",
+      "location": "Home",
+      "opponent": "Campbell",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 80,
+      "opp_pts": 69
+    },
+    {
+      "date": "Thu, Dec 17, 2026",
+      "location": "Home",
+      "opponent": "Grambling",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 99,
+      "opp_pts": 64
+    },
+    {
+      "date": "Mon, Dec 21, 2026",
+      "location": "Neutral",
+      "opponent": "Texas Tech(16)",
+      "opp_rank": "16",
+      "result": "W",
+      "duke_pts": 68,
+      "opp_pts": 48
+    },
+    {
+      "date": "Wed, Dec 30, 2026",
+      "location": "Away",
+      "opponent": "Georgia Tech",
+      "opp_rank": "",
+      "result": "W",
+      "duke_pts": 80,
+      "opp_pts": 60
+    },
+    {
+      "date": "Sat, Jan 2, 2027",
+      "location": "Home",
+      "opponent": "California",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Tue, Jan 5, 2027",
+      "location": "Away",
+      "opponent": "Syracuse",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Jan 9, 2027",
+      "location": "Home",
+      "opponent": "Pittsburgh",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Wed, Jan 13, 2027",
+      "location": "Home",
+      "opponent": "Stanford",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Jan 16, 2027",
+      "location": "Away",
+      "opponent": "Boston College",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Wed, Jan 20, 2027",
+      "location": "Away",
+      "opponent": "Wake Forest",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Jan 23, 2027",
+      "location": "Home",
+      "opponent": "Notre Dame",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Jan 30, 2027",
+      "location": "Away",
+      "opponent": "Clemson",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Mon, Feb 1, 2027",
+      "location": "Home",
+      "opponent": "Miami (FL)(18)",
+      "opp_rank": "18",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Feb 6, 2027",
+      "location": "Away",
+      "opponent": "Virginia(7)",
+      "opp_rank": "7",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Tue, Feb 9, 2027",
+      "location": "Away",
+      "opponent": "Southern Methodist",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Feb 13, 2027",
+      "location": "Home",
+      "opponent": "North Carolina",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Tue, Feb 16, 2027",
+      "location": "Home",
+      "opponent": "Florida State",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Feb 20, 2027",
+      "location": "Neutral",
+      "opponent": "Gonzaga",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Wed, Feb 24, 2027",
+      "location": "Away",
+      "opponent": "Louisville",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Feb 27, 2027",
+      "location": "Home",
+      "opponent": "NC State",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Mon, Mar 1, 2027",
+      "location": "Home",
+      "opponent": "Virginia(7)",
+      "opp_rank": "7",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    },
+    {
+      "date": "Sat, Mar 6, 2027",
+      "location": "Away",
+      "opponent": "North Carolina",
+      "opp_rank": "",
+      "result": "",
+      "duke_pts": null,
+      "opp_pts": null
+    }
+  ]
+}
