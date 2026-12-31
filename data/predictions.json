@@ -51,8 +51,8 @@
     {
       "id": "total_wins",
       "label": "Total Wins",
-      "description": "Regular season wins (32 possible)",
-      "scoring": "exact",
+      "description": "Regular season wins (32 possible; closest without going over)",
+      "scoring": "closest_without_going_over",
       "data_source": "season",
       "data_key": "team.total_wins",
       "picks": { "godwin": 29, "ruse": 30, "reem": 28, "indy": 29 }
