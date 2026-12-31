@@ -21,6 +21,7 @@ def fetch(url):
     time.sleep(3)
     resp = requests.get(url, headers=HEADERS, timeout=30)
     resp.raise_for_status()
+    resp.encoding = 'utf-8'
     html = re.sub(r'<!--\s*(.*?)\s*-->', r'\1', resp.text, flags=re.DOTALL)
     return BeautifulSoup(html, "lxml")
 
